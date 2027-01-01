@@ -42,7 +42,8 @@ export function RoomModel({ scene, label }: { scene: Scene | null; label: string
     const at: Point = [dx * (radius + 0.6), scene.height, dz * (radius + 0.6)];
     sun = project(at, angle);
   }
-  const north = project([0, 0, -(radius + 0.5)], angle);
+  // No piso, para não ficar por cima do sol.
+  const north = project([0, 0, -(scene.length / 2 + 0.35)], angle);
   const viewBox = `${-half} ${top} ${half * 2} ${half * 0.5 - top}`;
 
   return (

@@ -43,9 +43,31 @@ test("a janela vai para a parede certa", () => {
     glassWidth: 1.5,
     glassHeight: 1.2,
     people: 1,
-    devices: 0,
+    devices: [],
   });
   const glass = lines.filter((l) => l.kind === "window");
   expect(glass.length).toBeGreaterThan(0);
   expect(glass.every((l) => l.from[0] === -1.5 && l.to[0] === -1.5)).toBe(true);
+});
+
+test.each([
+  [2, 2],
+  [3, 4],
+  [6, 5],
+])("os objetos cabem num quarto de %s × %s m", (width, length) => {
+  const lines = roomLines({
+    width,
+    length,
+    height: 2.7,
+    orientation: "",
+    glassWidth: 0,
+    glassHeight: 0,
+    people: 6,
+    devices: ["tv", "pc", "console", "minibar"],
+  });
+  for (const [x, y, z] of lines.flatMap((l) => [l.from, l.to])) {
+    expect(Math.abs(x)).toBeLessThanOrEqual(width / 2 + 0.01);
+    expect(Math.abs(z)).toBeLessThanOrEqual(length / 2 + 0.01);
+    expect(y).toBeGreaterThanOrEqual(0);
+  }
 });

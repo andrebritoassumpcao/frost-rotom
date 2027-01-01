@@ -1,7 +1,10 @@
-import type { Orientation } from "../modules/cooling/formula";
+import type { Orientation, Room } from "../modules/cooling/formula";
+import { bed, box, gameConsole, minibar, pc, person, rack, tv } from "./roomItems";
+import type { Line, Point } from "./roomItems";
 
-export type Point = [x: number, y: number, z: number];
-export type Line = { from: Point; to: Point; kind: "room" | "window" | "item" };
+export type { Line, Point };
+export type Device = NonNullable<Room["devices"]>[number];
+
 export type Wall = "north" | "east" | "south" | "west";
 
 export type Scene = {
@@ -12,7 +15,7 @@ export type Scene = {
   glassWidth: number;
   glassHeight: number;
   people: number;
-  devices: number;
+  devices: Device[];
 };
 
 /** Parede onde desenhar a janela. Norte fica em -z, leste em +x. */
@@ -34,19 +37,6 @@ export function wallFor(orientation: Orientation): Wall {
     case "noSun":
       return "south";
   }
-}
-
-function box([x, y, z]: Point, [w, h, d]: Point, kind: Line["kind"]): Line[] {
-  const corner = (i: number, j: number, k: number): Point => [x + i * w, y + j * h, z + k * d];
-  const lines: Line[] = [];
-  for (const a of [0, 1]) {
-    for (const b of [0, 1]) {
-      lines.push({ from: corner(0, a, b), to: corner(1, a, b), kind });
-      lines.push({ from: corner(a, 0, b), to: corner(a, 1, b), kind });
-      lines.push({ from: corner(a, b, 0), to: corner(a, b, 1), kind });
-    }
-  }
-  return lines;
 }
 
 function windowLines(scene: Scene, wall: Wall): Line[] {
@@ -76,33 +66,27 @@ function windowLines(scene: Scene, wall: Wall): Line[] {
 
 /** Linhas do quarto, centrado na origem, com o piso em y = 0. */
 export function roomLines(scene: Scene): Line[] {
-  const { width: w, length: l, height: h } = scene;
-  const left = -w / 2;
-  const back = -l / 2;
-  const lines = box([left, 0, back], [w, h, l], "room");
+  const { width: w, length: l, height: h, devices } = scene;
+  const lines = box([-w / 2, 0, -l / 2], [w, h, l], "room");
   if (scene.orientation) lines.push(...windowLines(scene, wallFor(scene.orientation)));
 
-  // Cama
-  const bed: Point = [Math.min(1.4, w * 0.5), 0.45, Math.min(2, l * 0.65)];
-  lines.push(...box([-bed[0] / 2, 0, back + 0.1], bed, "item"));
+  // Em quarto pequeno os objetos encolhem para caber.
+  const s = Math.min(1, w / 3, l / 3.5);
+  const south = l / 2 - 0.05;
+  const center = -w * 0.12;
+  lines.push(...bed(center, -l / 2 + 0.12, s));
 
-  // Pessoas (até 6 desenhadas)
+  if (devices.includes("tv") || devices.includes("console")) lines.push(...rack(center, south, s));
+  if (devices.includes("tv")) lines.push(...tv(center, south, s));
+  if (devices.includes("console")) lines.push(...gameConsole(center, south, s));
+  if (devices.includes("pc")) lines.push(...pc(-w / 2 + 0.05, l / 2 - 1.1 * s, s));
+  if (devices.includes("minibar")) lines.push(...minibar(w / 2 - 0.35 * s, south, s));
+
+  // Pessoas (até 6), em duas filas ao lado da cama.
   for (let i = 0; i < Math.min(scene.people, 6); i++) {
-    const x = left + 0.35 + i * ((w - 0.7) / 5);
-    const z = l / 2 - 0.4;
-    const part = (a: Point, b: Point): Line => ({ from: a, to: b, kind: "item" });
-    lines.push(
-      part([x - 0.15, 0, z], [x, 0.7, z]),
-      part([x + 0.15, 0, z], [x, 0.7, z]),
-      part([x, 0.7, z], [x, 1.3, z]),
-      part([x - 0.22, 1.05, z], [x + 0.22, 1.05, z]),
-      ...box([x - 0.1, 1.3, z - 0.1], [0.2, 0.22, 0.2], "item"),
-    );
-  }
-
-  // Eletrônicos (até 4)
-  for (let i = 0; i < Math.min(scene.devices, 4); i++) {
-    lines.push(...box([w / 2 - 0.45, 0, back + 0.2 + i * 0.6], [0.35, 0.5, 0.4], "item"));
+    const x = w / 2 - (0.4 + (i % 2) * 0.65) * s;
+    const z = -l / 2 + (0.6 + Math.floor(i / 2) * 0.75) * s;
+    lines.push(...person(x, z, s));
   }
   return lines;
 }

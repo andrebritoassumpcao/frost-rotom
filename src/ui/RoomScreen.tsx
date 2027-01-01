@@ -124,7 +124,7 @@ export function RoomScreen({ form, update }: { form: Form; update: Update }) {
           glassWidth: parseNumber(form.glassWidth) ?? 0,
           glassHeight: parseNumber(form.glassHeight) ?? 0,
           people,
-          devices: form.devices.length,
+          devices: form.devices,
         }
       : null;
   const orientationName = ORIENTATIONS.find(([v]) => v === form.orientation)?.[1];
