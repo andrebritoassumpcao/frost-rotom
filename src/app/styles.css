@@ -23,9 +23,7 @@
   body {
     background: var(--moldura);
     color: var(--fosforo);
-    font-family: "VT323", "Cascadia Mono", Consolas, ui-monospace, monospace;
-    /* A VT323 é miúda: iguala a altura das letras sem mudar as medidas do layout. */
-    font-size-adjust: 0.52;
+    font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
     text-shadow: 0 0 4px rgb(61 255 122 / 0.35);
   }
 }

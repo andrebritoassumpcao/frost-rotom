@@ -39,7 +39,7 @@ devagar e construído conforme o usuário preenche.
 
 3D simples e leve: decidido na Fase 3 usar SVG com projeção própria, sem dependência (Three.js só
 se um dia precisar de luz, sombra ou câmera livre).
-Moldura e desenhos são próprios.
+Moldura e desenhos são próprios. A fonte por enquanto é a monoespaçada do sistema.
 Nenhuma dependência pesada sem aprovação do André.
 
 ## Ícone e logo
@@ -50,8 +50,7 @@ fósforo verde sobre o fundo da tela. Desenho em `src-tauri/icon.svg`; os tamanh
 ## Tokens (valores iniciais, a ajustar na Fase 3)
 - Cores: `fundo` #050a06 (tela), `fosforo` #3dff7a (texto, linhas, seleção), `fosforo-fraco` #27b058
   (secundário, divisórias), `moldura` #161a17 (carcaça). Texto sobre a barra selecionada usa `fundo`.
-- Tipografia: VT323 (OFL), embutida no app via `@fontsource/vt323`, só o subconjunto latino, com
-  `font-size-adjust` para ficar legível; negrito nos títulos.
+- Tipografia: uma família monoespaçada retrô, de licença livre e embutida no app (funciona offline).
 - Títulos: 28/24/20/16 px.
 - Espaçamento: base 4 px. Raio por hierarquia, não um só para tudo.
 
