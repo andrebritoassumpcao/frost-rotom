@@ -7,7 +7,7 @@
 - [x] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 5: último cálculo salvo.
+Fase 5: último cálculo, fonte e mascote prontos; falta o instalador.
 ## Próximo passo exato
 Fase 5: fonte, ícone e instalador nos dois PCs.
 ## Pendências e decisões
