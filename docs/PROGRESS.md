@@ -7,9 +7,9 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 4a e ofertas por orçamento testadas no Windows; falta PR e merge.
+Fase 4b conferida no Windows; falta PR e merge.
 ## Próximo passo exato
-Fase 4b: resto do catálogo, mitos e climatizador.
+Fase 5 (acabamento), após aprovação da 4b.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.

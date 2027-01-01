@@ -31,6 +31,14 @@ Exemplo: nada é excluído sem caminho para desfazer.
   Aluguel: o removível sobe.
 - Janela abaixo de 10% da carga: não sugere proteção. Rotina, ventilador e ar sempre aparecem.
 
+## Catálogo ("Mais ideias")
+- Três trilhas: grátis, sem obra, obra ou investimento; cada ideia diz por que apareceu. Mitos com
+  veredito.
+- Climatizador só se a pessoa responder que o ar é seco. Telhado só sob laje ou telhado. Pintura
+  externa só com parede escura ao sol. Sem fachada: sem pintura nem ar de janela. Sem furo: sem
+  split, ventilador de teto, toldo, tela solar
+  nem veneziana.
+
 ## Ofertas por orçamento
 - "ver ofertas" em cada sugestão abre no navegador padrão uma busca pronta em Mercado Livre,
   Amazon, Zoom e Buscapé. O orçamento filtra o preço só no Mercado Livre e na Amazon.
