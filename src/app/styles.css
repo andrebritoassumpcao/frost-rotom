@@ -1,1 +1,215 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    --fundo: #050a06;
+    --fosforo: #3dff7a;
+    --fosforo-fraco: #1f9e4c;
+    --moldura: #161a17;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--moldura);
+    color: var(--fosforo);
+    font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    text-shadow: 0 0 4px rgb(61 255 122 / 0.35);
+  }
+}
+
+@layer components {
+  .terminal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 24px);
+    margin: 12px;
+    padding: 16px;
+    gap: 12px;
+    background: var(--fundo);
+    border-radius: 24px 8px;
+    overflow: hidden;
+  }
+  /* Linhas de varredura, fracas para não reduzir o contraste. */
+  .terminal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
+  }
+  nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--fosforo-fraco);
+  }
+  nav button {
+    padding: 4px 16px;
+    cursor: pointer;
+  }
+  nav button[aria-current] {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  main {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--fosforo-fraco);
+    padding-top: 8px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fosforo);
+    outline-offset: 2px;
+  }
+  h2 {
+    margin: 16px 0 8px;
+    font-weight: 700;
+  }
+  .field.uf {
+    flex: 0 0 6rem;
+  }
+  .combobox {
+    position: relative;
+  }
+  .combobox ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    max-height: 14rem;
+    overflow: auto;
+    background: var(--fundo);
+    border: 1px solid var(--fosforo);
+  }
+  .combobox li {
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+  .combobox li[aria-selected="true"] {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  .weather {
+    border-top: 1px solid var(--fosforo-fraco);
+    padding-top: 8px;
+  }
+  .dim {
+    color: var(--fosforo-fraco);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: 100%;
+  }
+  .questions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+    padding: 4px 8px 4px 4px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field input,
+  .field select {
+    width: 100%;
+    background: var(--fundo);
+    border: 1px solid var(--fosforo-fraco);
+    padding: 4px 8px;
+  }
+  legend {
+    margin-bottom: 4px;
+  }
+  .choice {
+    display: flex;
+    gap: 8px;
+    padding: 2px 8px;
+    cursor: pointer;
+    accent-color: var(--fosforo);
+  }
+  .choice:has(input:checked) {
+    background: var(--fosforo);
+    color: var(--fundo);
+    accent-color: var(--fundo);
+    text-shadow: none;
+  }
+  .model {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 0;
+  }
+  .model svg {
+    flex: 1;
+    min-height: 0;
+    filter: drop-shadow(0 0 3px rgb(61 255 122 / 0.5));
+  }
+  .model line {
+    stroke: var(--fosforo-fraco);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .model line.window,
+  .model .sun line {
+    stroke: var(--fosforo);
+    stroke-width: 2.5;
+  }
+  .model line.item {
+    stroke: var(--fosforo);
+  }
+  .model text,
+  .model circle {
+    fill: var(--fosforo);
+  }
+  .headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  .notice {
+    border: 1px solid var(--fosforo);
+    padding: 8px;
+  }
+  .parts li {
+    display: grid;
+    grid-template-columns: 10rem 1fr 14rem;
+    gap: 12px;
+    align-items: center;
+  }
+  .bar {
+    height: 10px;
+    border: 1px solid var(--fosforo-fraco);
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--fosforo);
+  }
+  table {
+    margin: 12px 0;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    border: 1px solid var(--fosforo-fraco);
+    padding: 4px 12px;
+    text-align: left;
+    font-weight: 400;
+  }
+}

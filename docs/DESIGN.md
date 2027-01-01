@@ -18,6 +18,9 @@ Uso pessoal. Inspiração no clima, **sem copiar assets do jogo** (imagens, font
 - Listas como os atributos S.P.E.C.I.A.L.: item selecionado em barra verde cheia.
 - Rodapé como a barra HP/LEVEL/AP, com conteúdo adaptado a cada tela.
 
+## Tempo agora
+Uma linha acima do rodapé; leitura antiga em `fosforo-fraco` e marcada em texto.
+
 ## Modelo do quarto (tela QUARTO)
 À direita, onde no jogo fica o Vault Boy: modelo 3D básico do quarto em wireframe verde, girando
 devagar e construído conforme o usuário preenche.
@@ -25,7 +28,9 @@ devagar e construído conforme o usuário preenche.
 - Janela na parede certa e sol conforme a orientação.
 - Cama, pessoas e eletrônicos simples.
 
-3D simples e leve. Na Fase 3, comparar CSS 3D / SVG isométrico com Three.js.
+3D simples e leve: decidido na Fase 3 usar SVG com projeção própria, sem dependência (Three.js só
+se um dia precisar de luz, sombra ou câmera livre).
+Moldura e desenhos são próprios. A fonte por enquanto é a monoespaçada do sistema.
 Nenhuma dependência pesada sem aprovação do André.
 
 ## Ícone e logo (fase de acabamento)
