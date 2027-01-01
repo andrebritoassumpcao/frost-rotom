@@ -7,9 +7,9 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Nada.
+Fase 2: cálculo em src/modules/cooling, aguardando aprovação.
 ## Próximo passo exato
-Fase 2: cálculo sem tela, em src/modules.
+Fase 3 (perguntas e resultado), após aprovação da Fase 2.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.
