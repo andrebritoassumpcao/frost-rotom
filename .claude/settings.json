@@ -15,16 +15,15 @@
       "Bash(pnpm typecheck)",
       "Bash(pnpm lint)",
       "Bash(pnpm vitest run *)",
-      "Bash(git push *)",
-      "Bash(git pull *)",
-      "Bash(git fetch *)",
-      "Bash(git clone *)",
-      "Bash(git ls-remote *)"
+      "Bash(git push)",
+      "Bash(git pull --ff-only)",
+      "Bash(git fetch origin --prune)"
     ],
     "ask": [
       "Bash(pnpm add *)",
       "Bash(pnpm drizzle-kit migrate *)",
-      "Bash(pnpm drizzle-kit push *)"
+      "Bash(pnpm drizzle-kit push *)",
+      "Bash(git push -u origin *)"
     ],
     "deny": [
       "Read(./.env)",
