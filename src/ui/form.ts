@@ -22,6 +22,11 @@ export type Form = {
   extraWatts: string;
   openKitchen: boolean;
   floorToCeilingGlass: boolean;
+  // Só para as sugestões.
+  budget: string;
+  noFacade: boolean;
+  keepLight: boolean;
+  rented: boolean;
 };
 
 export const EMPTY_FORM: Form = {
@@ -41,6 +46,10 @@ export const EMPTY_FORM: Form = {
   extraWatts: "",
   openKitchen: false,
   floorToCeilingGlass: false,
+  budget: "",
+  noFacade: false,
+  keepLight: false,
+  rented: false,
 };
 
 /** Aceita vírgula ou ponto. Devolve null se não for um número >= 0. */
@@ -48,6 +57,9 @@ export function parseNumber(text: string): number | null {
   const clean = text.trim().replace(",", ".");
   return /^\d+(\.\d+)?$/.test(clean) ? Number(clean) : null;
 }
+
+/** Dinheiro à brasileira: "1.500" é mil e quinhentos. Vazio ou inválido: sem teto. */
+export const parseMoney = (text: string) => parseNumber(text.replace(/\./g, ""));
 
 export const positive = (text: string) => parseNumber(text) || null;
 

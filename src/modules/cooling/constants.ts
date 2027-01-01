@@ -52,3 +52,25 @@ export const MAX_CEILING_M = 4;
 
 // Abaixo desta fração do total, janela ou teto não são a principal alavanca.
 export const MIN_LEVER_SHARE = 0.1;
+
+// Preços em reais, faixas [mínimo, máximo]. Amostras de 2025–2026: edite à vontade.
+export const PRICES = {
+  blackout: [80, 350], // cortina pronta, por janela
+  blind: [80, 300], // persiana, por m²
+  reflectiveFilm: [70, 260], // por m²
+  ceramicFilm: [180, 420], // por m²
+  awning: [200, 660], // toldo manual, por m²
+  solarScreen: [250, 700], // tela solar externa, por m² (estimativa)
+  shutter: [600, 1500], // veneziana externa, por m² (estimativa)
+  ceilingFan: [400, 1300], // instalado
+  standFan: [106, 237], // mesa ou coluna
+} as const;
+
+// Split inverter instalado. Degraus sem preço levantado pedem orçamento.
+export const AC_PRICES: Partial<Record<number, readonly [number, number]>> = {
+  9000: [2200, 3900],
+  12000: [2939, 3499], // aparelho 2.239–2.299 + instalação 700–1.200
+};
+
+// Abaixo desta fração do total, não vale empurrar proteção de janela.
+export const MIN_WINDOW_SHARE = 0.1;

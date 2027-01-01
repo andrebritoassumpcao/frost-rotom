@@ -181,6 +181,22 @@
   .model circle {
     fill: var(--fosforo);
   }
+  .preferences {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card {
+    border: 1px solid var(--fosforo-fraco);
+    padding: 8px 12px;
+  }
   .headline {
     font-size: 2.5rem;
     font-weight: 700;
