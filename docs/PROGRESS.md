@@ -4,12 +4,12 @@
 - [x] 1. Instalador `.exe` funcionando offline no PC do André (primo: ver pendências)
 - [x] 2. Cálculo, sem tela
 - [x] 3. Perguntas e resultado
-- [ ] 4. Catálogo, mitos e ordenação
+- [x] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 4c: menu, orçamento primeiro, som e UX, conferidos no navegador; falta PR e merge. PR da 4b em aberto.
+Fase 5: último cálculo salvo.
 ## Próximo passo exato
-Fase 5 (acabamento), após aprovação da 4c.
+Fase 5: fonte, ícone e instalador nos dois PCs.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.

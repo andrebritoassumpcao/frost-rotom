@@ -18,6 +18,10 @@ Exemplo: nada é excluído sem caminho para desfazer.
   aparecem como "em breve", sem nada implementado.
 - Voltar ao menu não apaga o que foi preenchido.
 
+## Último cálculo
+- O preenchimento fica salvo só neste computador e volta ao reabrir. "Limpar formulário" (com
+  confirmação) apaga.
+
 ## Som
 - Bipes curtos ao digitar, trocar, confirmar e voltar. Começa ligado; o botão de som guarda a preferência.
 

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { saveForm } from "../modules/app/lastForm";
 import { MODULES } from "../modules/app/modules";
 import { goHub, initialView, openModule } from "../modules/app/navigation";
 import { loadName, saveName } from "../modules/app/profile";
@@ -18,6 +19,10 @@ export function App() {
   const [form, setForm] = useState<Form>(initialForm);
   const { muted, toggleMuted } = useUiSounds();
   const toHub = () => setView(goHub());
+
+  useEffect(() => {
+    if (typeof localStorage !== "undefined") saveForm(localStorage, form);
+  }, [form]);
 
   return (
     <div className="terminal">
