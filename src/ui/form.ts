@@ -1,0 +1,106 @@
+import { PLACES } from "../modules/cooling/cities";
+import type { Orientation, Protection, Room } from "../modules/cooling/formula";
+
+export type Device = NonNullable<Room["devices"]>[number];
+
+export type Form = {
+  width: string;
+  length: string;
+  ceiling: string;
+  place: string;
+  orientation: Orientation | "";
+  glassWidth: string;
+  glassHeight: string;
+  protection: Protection;
+  nightUseOnly: boolean;
+  roof: Room["roof"];
+  people: string;
+  devices: Device[];
+  extraWatts: string;
+  openKitchen: boolean;
+  floorToCeilingGlass: boolean;
+};
+
+export const EMPTY_FORM: Form = {
+  width: "",
+  length: "",
+  ceiling: "2,7",
+  place: "",
+  orientation: "",
+  glassWidth: "1,5",
+  glassHeight: "1,2",
+  protection: "none",
+  nightUseOnly: false,
+  roof: "betweenFloors",
+  people: "1",
+  devices: [],
+  extraWatts: "",
+  openKitchen: false,
+  floorToCeilingGlass: false,
+};
+
+/** Aceita vírgula ou ponto. Devolve null se não for um número >= 0. */
+export function parseNumber(text: string): number | null {
+  const clean = text.trim().replace(",", ".");
+  return /^\d+(\.\d+)?$/.test(clean) ? Number(clean) : null;
+}
+
+export const positive = (text: string) => parseNumber(text) || null;
+
+/** Monta o quarto para o cálculo, ou diz o que ainda falta. */
+export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
+  const width = positive(form.width);
+  const length = positive(form.length);
+  const ceiling = positive(form.ceiling);
+  const glassWidth = parseNumber(form.glassWidth);
+  const glassHeight = parseNumber(form.glassHeight);
+  const people = parseNumber(form.people);
+  const watts = form.extraWatts.trim() === "" ? 0 : parseNumber(form.extraWatts);
+  const place = PLACES.find((p) => p.id === form.place);
+
+  const missing: string[] = [];
+  if (width === null) missing.push("largura do quarto");
+  if (length === null) missing.push("comprimento do quarto");
+  if (ceiling === null) missing.push("pé-direito");
+  if (!place) missing.push("cidade");
+  if (!form.orientation) missing.push("orientação da janela");
+  if (glassWidth === null || glassHeight === null) missing.push("tamanho do vidro");
+  if (people === null || !Number.isInteger(people)) missing.push("número de pessoas");
+  if (watts === null) missing.push("watts informados");
+
+  if (
+    missing.length > 0 ||
+    width === null ||
+    length === null ||
+    ceiling === null ||
+    !place ||
+    !form.orientation ||
+    glassWidth === null ||
+    glassHeight === null ||
+    people === null ||
+    watts === null
+  ) {
+    return { missing };
+  }
+
+  return {
+    room: {
+      widthM: width,
+      lengthM: length,
+      ceilingM: ceiling,
+      climate: place.climate,
+      window: {
+        orientation: form.orientation,
+        areaM2: glassWidth * glassHeight,
+        protection: form.protection,
+        nightUseOnly: form.nightUseOnly,
+      },
+      roof: form.roof,
+      people,
+      devices: form.devices,
+      extraWatts: watts,
+      openKitchen: form.openKitchen,
+      floorToCeilingGlass: form.floorToCeilingGlass,
+    },
+  };
+}

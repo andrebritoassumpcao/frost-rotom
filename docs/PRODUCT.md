@@ -12,4 +12,9 @@ Exemplo: nada é excluído sem caminho para desfazer.
 - Sem número, só aviso de procurar técnico: cozinha aberta, vidro do chão ao teto, pé-direito
   acima de 4 m ou carga acima de 24.000 BTU/h.
 
+## Telas
+- QUARTO (perguntas e modelo), RESULTADO, SUGESTÕES (próxima fase) e DADOS (como calculamos).
+- Cidade em lista curta; quem não achar escolhe "Outra" pelo clima.
+- Orçamento e restrições entram junto com as sugestões.
+
 ## Fora do escopo
