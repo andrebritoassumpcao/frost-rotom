@@ -14,19 +14,29 @@
     "allow": [
       "Bash(pnpm typecheck)",
       "Bash(pnpm lint)",
-      "Bash(pnpm vitest run *)"
+      "Bash(pnpm vitest run *)",
+      "Bash(git push)",
+      "Bash(git pull --ff-only)",
+      "Bash(git fetch origin --prune)"
     ],
     "ask": [
-      "Bash(git push *)",
       "Bash(pnpm add *)",
       "Bash(pnpm drizzle-kit migrate *)",
-      "Bash(pnpm drizzle-kit push *)"
+      "Bash(pnpm drizzle-kit push *)",
+      "Bash(git push -u origin *)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.local)",
       "Read(./.env.production)",
-      "Read(./secrets/**)"
+      "Read(./secrets/**)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git *--upload-pack*)",
+      "Bash(git *--receive-pack*)",
+      "Bash(git *--exec*)",
+      "Bash(git push *+*)",
+      "Bash(git push *--force*)"
     ]
   },
   "hooks": {

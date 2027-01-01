@@ -4,4 +4,12 @@
 ## Papéis e o que cada um pode fazer
 ## Regras que nunca mudam
 Exemplo: nada é excluído sem caminho para desfazer.
+## Cálculo (src/modules/cooling)
+- Faixa de ±10% e parcelas; estimativa arredondada a centenas, nunca o total exato.
+- NE, L e SE: sol da manhã (valor menor se o quarto só é usado à noite). Sul ou sem sol: 0.
+- Fronteira: carga até 10% acima do degrau inferior, ou, com sol oeste/noroeste, fabricantes
+  (800 × área + pessoas extras + aparelhos) apontando outro degrau.
+- Sem número, só aviso de procurar técnico: cozinha aberta, vidro do chão ao teto, pé-direito
+  acima de 4 m ou carga acima de 24.000 BTU/h.
+
 ## Fora do escopo
