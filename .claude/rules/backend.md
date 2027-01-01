@@ -1,0 +1,12 @@
+---
+paths:
+  - "src/server/**/*.ts"
+  - "src/app/api/**/*.ts"
+  - "src/**/actions.ts"
+---
+- Validar toda entrada com Zod na borda (rota, server action, webhook, fila).
+- Autenticar e autorizar dentro de cada ação. Proxy ou middleware não basta.
+- Verificar posse do recurso (evitar IDOR) e testar o acesso de outro usuário.
+- Erros: mensagem genérica ao cliente, detalhe no log, sem dado pessoal.
+- Operações com várias escritas usam transação. Webhooks são idempotentes.
+- Rate limit em login, cadastro, recuperação de senha, upload e IA.
