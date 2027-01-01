@@ -42,10 +42,10 @@ se um dia precisar de luz, sombra ou câmera livre).
 Moldura e desenhos são próprios. A fonte por enquanto é a monoespaçada do sistema.
 Nenhuma dependência pesada sem aprovação do André.
 
-## Ícone e logo (fase de acabamento)
-Frost Rotom (Pokémon) em verde fósforo, estilo CRT/Pip-Boy, no lugar dos ícones provisórios.
-A arte é um arquivo fornecido pelo André; o Claude não desenha o personagem.
-Uso pessoal do André e do primo, sem venda nem publicação.
+## Ícone e logo
+Mascote próprio, o **Geadinho**: cubo de gelo isométrico com um floco no alto e rosto simples, em
+fósforo verde sobre o fundo da tela. Desenho em `src-tauri/icon.svg`; os tamanhos saem dele com
+`pnpm tauri icon`. Aparece no ícone do app e ao lado do nome no cabeçalho.
 
 ## Tokens (valores iniciais, a ajustar na Fase 3)
 - Cores: `fundo` #050a06 (tela), `fosforo` #3dff7a (texto, linhas, seleção), `fosforo-fraco` #27b058

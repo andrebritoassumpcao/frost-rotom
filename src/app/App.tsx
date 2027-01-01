@@ -9,6 +9,7 @@ import { HubScreen } from "../ui/hub/HubScreen";
 import { NameScreen } from "../ui/hub/NameScreen";
 import { MuteButton } from "../ui/sound/MuteButton";
 import { useUiSounds } from "../ui/sound/useUiSounds";
+import logo from "../../src-tauri/icon.svg";
 
 const savedName = () => (typeof localStorage === "undefined" ? null : loadName(localStorage));
 
@@ -27,6 +28,7 @@ export function App() {
   return (
     <div className="terminal">
       <div className="topbar">
+        <img className="logo" src={logo} alt="" width={28} height={28} />
         <h1>FROST ROTOM</h1>
         {view.screen === "module" && (
           <>
