@@ -48,6 +48,7 @@ export function DataScreen() {
         A tabela é uma síntese do app, calibrada a partir da NBR 16655-3; não é valor de norma. A
         base 600/800 segue o que os fabricantes publicam. É uma estimativa, não um projeto.
       </p>
+      <p className="dim">Tempo agora: Open-Meteo.com (CC BY 4.0). Não entra no cálculo.</p>
     </section>
   );
 }

@@ -1,5 +1,8 @@
-import { PLACES } from "../modules/cooling/cities";
+import { CLIMATE_NAMES, climateFor, type Climate } from "../modules/cooling/climate";
+import { CLIMATE_FACTOR } from "../modules/cooling/constants";
+import { STATES } from "../modules/weather/openMeteo";
 import type { Orientation, Protection } from "../modules/cooling/formula";
+import { CityCombobox } from "./CityCombobox";
 import { parseNumber, positive, type Device, type Form } from "./form";
 import { RoomModel } from "./RoomModel";
 
@@ -39,6 +42,15 @@ const DEVICES: [Device, string][] = [
 ];
 
 type Update = (changes: Partial<Form>) => void;
+
+function ClimateNote({ climate }: { climate: Climate }) {
+  const factor = CLIMATE_FACTOR[climate].toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  return (
+    <p className="dim">
+      Clima do cálculo: {CLIMATE_NAMES[climate]} (×{factor})
+    </p>
+  );
+}
 
 function Field(props: {
   label: string;
@@ -136,17 +148,29 @@ export function RoomScreen({ form, update }: { form: Form; update: Update }) {
             onChange={(ceiling) => update({ ceiling })}
           />
         </div>
-        <label className="field">
-          <span>Cidade</span>
-          <select value={form.place} onChange={(e) => update({ place: e.target.value })}>
-            <option value="">Escolha</option>
-            {PLACES.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="row">
+          <label className="field uf">
+            <span>UF</span>
+            <select
+              value={form.uf}
+              onChange={(e) => update({ uf: e.target.value as Form["uf"], city: "" })}
+            >
+              <option value="">—</option>
+              {Object.keys(STATES).map((uf) => (
+                <option key={uf} value={uf}>
+                  {uf}
+                </option>
+              ))}
+            </select>
+          </label>
+          <CityCombobox
+            key={form.uf}
+            uf={form.uf}
+            value={form.city}
+            onChange={(city) => update({ city })}
+          />
+        </div>
+        {form.uf && form.city && <ClimateNote climate={climateFor(form.uf, form.city)} />}
         <label className="field">
           <span>Para onde a janela principal está virada</span>
           <select

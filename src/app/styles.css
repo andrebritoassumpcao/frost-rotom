@@ -70,6 +70,36 @@
     margin: 16px 0 8px;
     font-weight: 700;
   }
+  .field.uf {
+    flex: 0 0 6rem;
+  }
+  .combobox {
+    position: relative;
+  }
+  .combobox ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    max-height: 14rem;
+    overflow: auto;
+    background: var(--fundo);
+    border: 1px solid var(--fosforo);
+  }
+  .combobox li {
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+  .combobox li[aria-selected="true"] {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  .weather {
+    border-top: 1px solid var(--fosforo-fraco);
+    padding-top: 8px;
+  }
   .dim {
     color: var(--fosforo-fraco);
   }

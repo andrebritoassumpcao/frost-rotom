@@ -18,6 +18,9 @@ Uso pessoal. Inspiração no clima, **sem copiar assets do jogo** (imagens, font
 - Listas como os atributos S.P.E.C.I.A.L.: item selecionado em barra verde cheia.
 - Rodapé como a barra HP/LEVEL/AP, com conteúdo adaptado a cada tela.
 
+## Tempo agora
+Uma linha acima do rodapé; leitura antiga em `fosforo-fraco` e marcada em texto.
+
 ## Modelo do quarto (tela QUARTO)
 À direita, onde no jogo fica o Vault Boy: modelo 3D básico do quarto em wireframe verde, girando
 devagar e construído conforme o usuário preenche.

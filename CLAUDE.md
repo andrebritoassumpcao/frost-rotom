@@ -1,6 +1,6 @@
 # Projeto: Frost Rotom
 
-App desktop offline (Tauri, Windows primeiro) que estima os BTUs de um quarto e sugere como refrescar, para o André e o primo.
+App desktop (Tauri, Windows primeiro), que funciona offline, que estima os BTUs de um quarto e sugere como refrescar, para o André e o primo.
 
 ## Comandos
 
@@ -16,7 +16,7 @@ App desktop offline (Tauri, Windows primeiro) que estima os BTUs de um quarto e 
 
 - Regra de negócio fica em src/modules (TypeScript puro), nunca em componente.
 - Fatores e preços ficam num único arquivo de constantes por módulo.
-- Sem servidor, login ou banco. Rust só a casca do Tauri.
+- Sem servidor próprio, login ou banco. Única rede: Open-Meteo, só para exibir o tempo. Rust só a casca do Tauri.
 - Dependência nova: explicar o motivo e pedir aprovação antes.
 - Mudou regra de negócio ou comportamento do app: atualizar na mesma entrega o doc em docs/ (PRODUCT, DESIGN ou SECURITY), curto, só o que mudou. Mudança só interna não precisa.
 

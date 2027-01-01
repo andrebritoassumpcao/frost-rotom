@@ -1,4 +1,5 @@
-import { PLACES } from "../modules/cooling/cities";
+import { climateFor } from "../modules/cooling/climate";
+import type { Uf } from "../modules/weather/openMeteo";
 import type { Orientation, Protection, Room } from "../modules/cooling/formula";
 
 export type Device = NonNullable<Room["devices"]>[number];
@@ -7,7 +8,9 @@ export type Form = {
   width: string;
   length: string;
   ceiling: string;
-  place: string;
+  /** Define o clima do cálculo e o lugar do tempo agora. */
+  city: string;
+  uf: Uf | "";
   orientation: Orientation | "";
   glassWidth: string;
   glassHeight: string;
@@ -25,7 +28,8 @@ export const EMPTY_FORM: Form = {
   width: "",
   length: "",
   ceiling: "2,7",
-  place: "",
+  city: "",
+  uf: "",
   orientation: "",
   glassWidth: "1,5",
   glassHeight: "1,2",
@@ -56,13 +60,12 @@ export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
   const glassHeight = parseNumber(form.glassHeight);
   const people = parseNumber(form.people);
   const watts = form.extraWatts.trim() === "" ? 0 : parseNumber(form.extraWatts);
-  const place = PLACES.find((p) => p.id === form.place);
 
   const missing: string[] = [];
   if (width === null) missing.push("largura do quarto");
   if (length === null) missing.push("comprimento do quarto");
   if (ceiling === null) missing.push("pé-direito");
-  if (!place) missing.push("cidade");
+  if (!form.uf || !form.city) missing.push("UF e cidade");
   if (!form.orientation) missing.push("orientação da janela");
   if (glassWidth === null || glassHeight === null) missing.push("tamanho do vidro");
   if (people === null || !Number.isInteger(people)) missing.push("número de pessoas");
@@ -73,7 +76,8 @@ export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
     width === null ||
     length === null ||
     ceiling === null ||
-    !place ||
+    !form.uf ||
+    !form.city ||
     !form.orientation ||
     glassWidth === null ||
     glassHeight === null ||
@@ -88,7 +92,7 @@ export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
       widthM: width,
       lengthM: length,
       ceilingM: ceiling,
-      climate: place.climate,
+      climate: climateFor(form.uf, form.city),
       window: {
         orientation: form.orientation,
         areaM2: glassWidth * glassHeight,

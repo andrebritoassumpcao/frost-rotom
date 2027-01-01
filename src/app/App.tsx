@@ -1,17 +1,28 @@
 import { useState } from "react";
 import { calculate } from "../modules/cooling/formula";
+import { loadReading } from "../modules/weather/reading";
 import { DataScreen } from "../ui/DataScreen";
 import { buildRoom, EMPTY_FORM, positive, type Form } from "../ui/form";
 import { btu } from "../ui/format";
 import { ResultScreen } from "../ui/ResultScreen";
 import { RoomScreen } from "../ui/RoomScreen";
+import { useWeather } from "../ui/useWeather";
+import { WeatherReadout } from "../ui/WeatherReadout";
 
 const TABS = ["QUARTO", "RESULTADO", "SUGESTÕES", "DADOS"] as const;
 type Tab = (typeof TABS)[number];
 
+/** Reabre com a última cidade consultada, para mostrar a leitura mesmo sem internet. */
+function initialForm(): Form {
+  if (typeof localStorage === "undefined") return EMPTY_FORM;
+  const last = loadReading(localStorage);
+  return last ? { ...EMPTY_FORM, city: last.city, uf: last.uf } : EMPTY_FORM;
+}
+
 export function App() {
   const [tab, setTab] = useState<Tab>("QUARTO");
-  const [form, setForm] = useState<Form>(EMPTY_FORM);
+  const [form, setForm] = useState<Form>(initialForm);
+  const weather = useWeather(form.city, form.uf);
   const update = (changes: Partial<Form>) => setForm((f) => ({ ...f, ...changes }));
 
   const built = buildRoom(form);
@@ -45,6 +56,7 @@ export function App() {
         {tab === "SUGESTÕES" && <p>As sugestões para refrescar chegam na próxima fase.</p>}
         {tab === "DADOS" && <DataScreen />}
       </main>
+      <WeatherReadout weather={weather} />
       <footer>
         <span>ÁREA {area}</span>
         <span>

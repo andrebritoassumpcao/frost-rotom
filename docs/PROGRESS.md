@@ -7,7 +7,7 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 3: telas de perguntas e resultado, aguardando aprovação.
+Fase 3 (falta conferência visual) e temperatura atual (Open-Meteo), aguardando aprovação.
 ## Próximo passo exato
 Fase 4 (catálogo, mitos e ordenação), após aprovação da Fase 3.
 ## Pendências e decisões

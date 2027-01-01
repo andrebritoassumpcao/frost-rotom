@@ -14,7 +14,14 @@ Exemplo: nada é excluído sem caminho para desfazer.
 
 ## Telas
 - QUARTO (perguntas e modelo), RESULTADO, SUGESTÕES (próxima fase) e DADOS (como calculamos).
-- Cidade em lista curta; quem não achar escolhe "Outra" pelo clima.
+- Um só campo de lugar: UF e cidade. O clima do cálculo vem da UF (Teresina e Cuiabá: calor
+  extremo) e aparece abaixo do campo.
 - Orçamento e restrições entram junto com as sugestões.
+
+## Tempo agora
+- Escolhe-se a UF e depois a cidade, numa lista filtrada ao digitar (municípios do IBGE, embutidos).
+- A mesma cidade mostra temperatura, sensação e umidade (Open-Meteo, uso não comercial).
+- A temperatura é só exibição: não entra no cálculo, que usa o clima de projeto.
+- Sem rede: última leitura marcada como antiga, ou nada. Leitura reaproveitada por 15 minutos.
 
 ## Fora do escopo
