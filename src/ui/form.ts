@@ -1,5 +1,7 @@
+import { loadForm } from "../modules/app/lastForm";
 import { climateFor } from "../modules/cooling/climate";
-import type { Uf } from "../modules/weather/openMeteo";
+import { DEVICE_WATTS, ROOF_FACTOR } from "../modules/cooling/constants";
+import { STATES, type Uf } from "../modules/weather/openMeteo";
 import { loadReading } from "../modules/weather/reading";
 import type { Orientation, Protection, Room } from "../modules/cooling/formula";
 
@@ -60,8 +62,34 @@ export const EMPTY_FORM: Form = {
 };
 
 /** Reabre com a última cidade consultada, para mostrar a leitura mesmo sem internet. */
+const CHOICES = {
+  uf: ["", ...Object.keys(STATES)],
+  orientation: [
+    "",
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "morningSun",
+    "afternoonSun",
+    "noSun",
+  ],
+  protection: ["none", "internal", "film", "external", "filmAndInternal"],
+  roof: Object.keys(ROOF_FACTOR),
+  devices: Object.keys(DEVICE_WATTS),
+  air: ["", "dry", "humid"],
+  wall: ["none", "light", "dark"],
+};
+
+/** Reabre com o último preenchimento; sem ele, ao menos com a última cidade consultada. */
 export function initialForm(): Form {
   if (typeof localStorage === "undefined") return EMPTY_FORM;
+  const saved = loadForm(localStorage, EMPTY_FORM, CHOICES);
+  if (saved) return saved;
   const last = loadReading(localStorage);
   return last ? { ...EMPTY_FORM, city: last.city, uf: last.uf } : EMPTY_FORM;
 }

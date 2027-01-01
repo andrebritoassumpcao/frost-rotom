@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { saveForm } from "../modules/app/lastForm";
 import { MODULES } from "../modules/app/modules";
 import { goHub, initialView, openModule } from "../modules/app/navigation";
 import { loadName, saveName } from "../modules/app/profile";
@@ -8,6 +9,7 @@ import { HubScreen } from "../ui/hub/HubScreen";
 import { NameScreen } from "../ui/hub/NameScreen";
 import { MuteButton } from "../ui/sound/MuteButton";
 import { useUiSounds } from "../ui/sound/useUiSounds";
+import logo from "../../src-tauri/icon.svg";
 
 const savedName = () => (typeof localStorage === "undefined" ? null : loadName(localStorage));
 
@@ -19,9 +21,14 @@ export function App() {
   const { muted, toggleMuted } = useUiSounds();
   const toHub = () => setView(goHub());
 
+  useEffect(() => {
+    if (typeof localStorage !== "undefined") saveForm(localStorage, form);
+  }, [form]);
+
   return (
     <div className="terminal">
       <div className="topbar">
+        <img className="logo" src={logo} alt="" width={28} height={28} />
         <h1>FROST ROTOM</h1>
         {view.screen === "module" && (
           <>

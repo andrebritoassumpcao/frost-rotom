@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" rx="180" fill="#050a06"/>
-  <g stroke="#3dff7a" stroke-width="64" stroke-linecap="round">
-    <path d="M512 192v640M235 352l554 320M235 672l554-320"/>
+  <title>Geadinho, o mascote: um cubo de gelo com um floco no alto</title>
+  <rect width="1024" height="1024" rx="190" fill="#050a06"/>
+  <g stroke="#3dff7a" stroke-width="40" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- floco no alto -->
+    <path d="M512 92v150M447 129l130 76M447 205l130-76"/>
+    <!-- cubo de gelo -->
+    <path d="M512 270L838 420 512 570 186 420Z" fill="#0d3b1e"/>
+    <path d="M186 420L512 570v350L186 770Z" fill="#072212"/>
+    <path d="M838 420L512 570v350l326-150Z" fill="#0a2d17"/>
+    <!-- brilho do gelo -->
+    <path d="M330 420l110-50" stroke-width="28"/>
+    <path d="M760 520v90" stroke-width="28"/>
+    <!-- rosto na face da frente -->
+    <path d="M280 590v52M412 650v52" stroke-width="56"/>
+    <path d="M276 730q58 82 140 58" stroke-width="34"/>
   </g>
 </svg>

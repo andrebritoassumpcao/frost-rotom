@@ -1,9 +1,10 @@
+import { ClearForm } from "./ClearForm";
 import { CLIMATE_NAMES, climateFor, type Climate } from "../modules/cooling/climate";
 import { CLIMATE_FACTOR } from "../modules/cooling/constants";
 import { STATES } from "../modules/weather/openMeteo";
 import type { Orientation, Protection } from "../modules/cooling/formula";
 import { CityCombobox } from "./CityCombobox";
-import { parseNumber, positive, type Device, type Form } from "./form";
+import { EMPTY_FORM, parseNumber, positive, type Device, type Form } from "./form";
 import { RoomModel } from "./RoomModel";
 
 const ORIENTATIONS: [Orientation, string][] = [
@@ -312,6 +313,7 @@ export function RoomScreen({ form, update, missing, onFix, onNext }: Props) {
               onChange={(floorToCeilingGlass) => update({ floorToCeilingGlass })}
             />
           </fieldset>
+          <ClearForm onClear={() => update(EMPTY_FORM)} />
         </form>
         <div className="step">
           <p role="status">
