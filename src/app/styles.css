@@ -1,12 +1,24 @@
 @import "tailwindcss";
+@import "../ui/hub/hub.css";
+@import "../ui/sound/sound.css";
+@import "../ui/suggestions.css";
 
 @layer base {
   :root {
     --fundo: #050a06;
     --fosforo: #3dff7a;
-    --fosforo-fraco: #1f9e4c;
+    /* AA (4,9:1) mesmo sob a linha escura da varredura. */
+    --fosforo-fraco: #27b058;
     --moldura: #161a17;
     color-scheme: dark;
+    scrollbar-color: var(--fosforo-fraco) transparent;
+  }
+  * {
+    scrollbar-width: thin;
+  }
+  ::placeholder {
+    color: var(--fosforo-fraco);
+    opacity: 1;
   }
   body {
     background: var(--moldura);
@@ -36,6 +48,85 @@
     inset: 0;
     pointer-events: none;
     background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .topbar h1 {
+    font-weight: 700;
+  }
+  .topbar > button:first-of-type {
+    margin-left: auto;
+  }
+  /* Sem abas (nome e menu), a divisória que elas trariam fica no cabeçalho. */
+  .topbar:has(+ main) {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--fosforo-fraco);
+  }
+  .button {
+    flex: none;
+    padding: 4px 16px;
+    border: 1px solid var(--fosforo);
+    cursor: pointer;
+  }
+  .button:disabled {
+    color: var(--fosforo-fraco);
+    border-color: var(--fosforo-fraco);
+    cursor: default;
+  }
+  .button:enabled:hover,
+  .button:focus-visible,
+  nav button:not([aria-current]):hover {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  .next {
+    margin-top: 16px;
+  }
+  /* Lista do terminal: o item apontado ou em foco vira barra cheia. */
+  .list {
+    border-top: 1px solid var(--fosforo-fraco);
+    border-bottom: 1px solid var(--fosforo-fraco);
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 0 16px;
+    width: 100%;
+    padding: 4px 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu-item:enabled:hover,
+  .menu-item:focus {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  .menu-item:focus-visible {
+    outline-color: var(--fundo);
+    outline-offset: -4px;
+  }
+  .capitalize-first {
+    display: inline-block; /* ::first-letter não vale em elemento inline */
+  }
+  .capitalize-first::first-letter {
+    text-transform: uppercase;
+  }
+  main > section:not(.split) {
+    max-width: 72rem;
+    padding: 4px;
+  }
+  main > section > .list {
+    max-width: 40rem;
+    margin-top: 12px;
+  }
+  .error::before {
+    content: "! ";
+    font-weight: 700;
   }
   nav {
     display: flex;
@@ -68,7 +159,19 @@
   }
   h2 {
     margin: 16px 0 8px;
+    font-size: 1.25rem;
     font-weight: 700;
+  }
+  section > h2:first-child {
+    margin-top: 0;
+  }
+  /* Coluna do meio maior: "Comprimento (m)" cabe em uma linha. */
+  .row.sizes {
+    display: grid;
+    grid-template-columns: 4fr 5fr 4fr;
+  }
+  .field select {
+    min-height: 34px; /* mesma altura dos campos de texto */
   }
   .field.uf {
     flex: 0 0 6rem;
@@ -105,16 +208,50 @@
   }
   .split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 6fr 5fr;
     gap: 24px;
     height: 100%;
   }
+  .ask {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 4px 4px;
+    border-top: 1px solid var(--fosforo-fraco);
+  }
   .questions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+    overflow: auto;
+    padding: 4px 8px 4px 4px;
+  }
+  .group {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    overflow: auto;
-    padding: 4px 8px 4px 4px;
+  }
+  .group > legend {
+    width: 100%;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--fosforo-fraco);
+    font-weight: 700;
+  }
+  /* Opções de uma mesma lista ficam coladas, como um menu. */
+  .group > .choice + .choice {
+    margin-top: -12px;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
   .row {
     display: flex;
@@ -123,6 +260,7 @@
   .field {
     display: flex;
     flex: 1;
+    min-width: 0;
     flex-direction: column;
     gap: 4px;
   }
@@ -133,20 +271,44 @@
     border: 1px solid var(--fosforo-fraco);
     padding: 4px 8px;
   }
+  .field [aria-invalid="true"] {
+    border: 2px dashed var(--fosforo);
+  }
   legend {
     margin-bottom: 4px;
   }
   .choice {
     display: flex;
+    align-items: center;
     gap: 8px;
     padding: 2px 8px;
     cursor: pointer;
-    accent-color: var(--fosforo);
+  }
+  .choice input {
+    appearance: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    padding: 3px;
+    border: 1px solid currentcolor;
+  }
+  .choice input[type="radio"] {
+    border-radius: 50%;
+  }
+  .choice input:checked {
+    background: currentcolor content-box;
+  }
+  .choice input:focus-visible {
+    outline: none;
+  }
+  .choice:has(:focus-visible) {
+    position: relative;
+    outline: 2px solid var(--fosforo);
+    outline-offset: 2px;
   }
   .choice:has(input:checked) {
     background: var(--fosforo);
     color: var(--fundo);
-    accent-color: var(--fundo);
     text-shadow: none;
   }
   .model {
@@ -181,24 +343,24 @@
   .model circle {
     fill: var(--fosforo);
   }
-  .preferences {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 12px;
+  /* Contorno escuro: o N continua legível quando passa na frente de um desenho. */
+  .model text {
+    paint-order: stroke;
+    stroke: var(--fundo);
+    stroke-width: 0.1;
   }
   .cards {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 8px;
+    margin: 8px 0;
   }
   .card {
     border: 1px solid var(--fosforo-fraco);
     padding: 8px 12px;
   }
   .offers button {
-    margin: 4px 8px 0 0;
+    margin: 8px 8px 0 0;
     padding: 0 8px;
     border: 1px solid var(--fosforo-fraco);
     cursor: pointer;
@@ -209,7 +371,6 @@
     text-shadow: none;
   }
   h3 {
-    margin-top: 8px;
     font-weight: 700;
   }
   summary {
@@ -217,16 +378,33 @@
     margin: 8px 0;
   }
   .headline {
-    font-size: 2.5rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
     font-weight: 700;
   }
+  .answer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .answer-device {
+    align-self: start;
+    padding: 8px 16px 12px;
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
   .notice {
+    margin-top: 12px;
     border: 1px solid var(--fosforo);
-    padding: 8px;
+    padding: 8px 12px;
+  }
+  .parts {
+    margin-top: 8px;
   }
   .parts li {
     display: grid;
-    grid-template-columns: 10rem 1fr 14rem;
+    grid-template-columns: 11rem 1fr 14rem;
     gap: 12px;
     align-items: center;
   }
@@ -249,5 +427,16 @@
     padding: 4px 12px;
     text-align: left;
     font-weight: 400;
+  }
+  caption {
+    padding-bottom: 4px;
+    text-align: left;
+    font-weight: 700;
+  }
+  thead th {
+    color: var(--fosforo-fraco);
+  }
+  td {
+    text-align: right;
   }
 }

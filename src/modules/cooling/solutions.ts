@@ -151,13 +151,25 @@ function protectionAfter(current: Protection, adds: Option["adds"]): Protection 
   return current === adds ? null : "filmAndInternal";
 }
 
+/**
+ * O custo mínimo passa do orçamento? Sem preço numérico (null), cabe em qualquer valor acima de
+ * zero. Ar-condicionado exige ainda orçamento acima de AC_MIN_INVESTMENT.
+ */
+export function exceedsBudget(
+  minCost: number | null,
+  budget: number | null,
+  airConditioner = false,
+): boolean {
+  if (budget === null) return false;
+  if (airConditioner && budget <= K.AC_MIN_INVESTMENT) return true;
+  return minCost === null ? budget <= 0 : minCost > budget;
+}
+
 const average = (cost: Cost) => (cost.min + cost.max) / 2;
 
 export function suggest(room: Room, preferences: Preferences): Suggestions | null {
   const base = calculate(room);
   if (base.kind !== "estimate") return null;
-  const over = (cost: Cost | null) =>
-    preferences.budget !== null && cost !== null && cost.min > preferences.budget;
 
   const windowMatters = base.parts.window.share >= K.MIN_WINDOW_SHARE;
   const options = windowMatters ? [...OPTIONS, combined(preferences.noFacade)] : [];
@@ -189,7 +201,7 @@ export function suggest(room: Room, preferences: Preferences): Suggestions | nul
         newFrontier: after.frontier,
         changesDevice:
           after.recommended !== base.recommended || (!base.frontier && after.frontier !== null),
-        overBudget: over(cost),
+        overBudget: exceedsBudget(cost.min, preferences.budget),
       },
     });
   }
@@ -211,7 +223,12 @@ export function suggest(room: Room, preferences: Preferences): Suggestions | nul
 
   const extra = (id: string, name: string, note: string, price?: readonly [number, number]) => {
     const cost = price ? fixed(price) : null;
-    return { id, name, note, cost, overBudget: over(cost) };
+    const overBudget = exceedsBudget(
+      cost?.min ?? null,
+      preferences.budget,
+      id === "airConditioner",
+    );
+    return { id, name, note, cost, overBudget };
   };
   const fanNote = "Não baixa a temperatura do ar; dá sensação de uns 2 °C a menos.";
   const fans = [

@@ -101,3 +101,12 @@ test("sem poder furar saem split, ventilador de teto, toldo, tela e veneziana", 
   expect(r.airConditioner).toBeNull();
   expect(r.fans.map((f) => f.id)).toEqual(["standFan"]);
 });
+
+test("o ar só cabe com orçamento acima de 1.000 e a partir do mínimo da faixa", () => {
+  expect(run({ budget: 2938 }).airConditioner?.overBudget).toBe(true);
+  expect(run({ budget: 2939 }).airConditioner?.overBudget).toBe(false);
+  const big = (budget: number) =>
+    suggest({ ...rio, widthM: 4, lengthM: 6 }, { ...any, budget })?.airConditioner?.overBudget;
+  expect(big(1000)).toBe(true);
+  expect(big(1001)).toBe(false);
+});

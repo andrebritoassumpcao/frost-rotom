@@ -15,11 +15,19 @@ Uso pessoal. Inspiração no clima, **sem copiar assets do jogo** (imagens, font
 - Tela CRT verde fósforo sobre preto, com scanlines e brilho suave.
 - Moldura escura arredondada.
 - Abas no topo, no lugar de STAT/INV/DATA/MAP/RADIO. Na v1: **QUARTO / RESULTADO / SUGESTÕES / DADOS**.
-- Listas como os atributos S.P.E.C.I.A.L.: item selecionado em barra verde cheia.
+- Listas como os atributos S.P.E.C.I.A.L. Barra verde cheia = item escolhido, em foco ou a resposta
+  principal da tela.
+- Cabeçalho, com nome do módulo, voltar ao menu e som, e rodapé iguais em todas as telas.
+- Telas de trabalho em duas colunas, entrada à esquerda. Próximo passo é botão contornado com "›".
+- Erro = "!" + borda tracejada + texto, nunca só cor.
 - Rodapé como a barra HP/LEVEL/AP, com conteúdo adaptado a cada tela.
 
 ## Tempo agora
 Uma linha acima do rodapé; leitura antiga em `fosforo-fraco` e marcada em texto.
+
+## Som
+Bipes próprios de onda quadrada, gerados no app, até 120 ms e volume baixo: trocar (curto), confirmar
+(sobe), voltar (desce), digitar (20 ms, metade do volume). Nenhum áudio de jogo. Botão de som sempre visível.
 
 ## Modelo do quarto (tela QUARTO)
 À direita, onde no jogo fica o Vault Boy: modelo 3D básico do quarto em wireframe verde, girando
@@ -40,9 +48,10 @@ A arte é um arquivo fornecido pelo André; o Claude não desenha o personagem.
 Uso pessoal do André e do primo, sem venda nem publicação.
 
 ## Tokens (valores iniciais, a ajustar na Fase 3)
-- Cores: `fundo` #050a06 (tela), `fosforo` #3dff7a (texto, linhas, seleção), `fosforo-fraco` #1f9e4c
+- Cores: `fundo` #050a06 (tela), `fosforo` #3dff7a (texto, linhas, seleção), `fosforo-fraco` #27b058
   (secundário, divisórias), `moldura` #161a17 (carcaça). Texto sobre a barra selecionada usa `fundo`.
 - Tipografia: uma família monoespaçada retrô, de licença livre e embutida no app (funciona offline).
+- Títulos: 28/24/20/16 px.
 - Espaçamento: base 4 px. Raio por hierarquia, não um só para tudo.
 
 ## Movimento
@@ -50,6 +59,7 @@ Uso pessoal do André e do primo, sem venda nem publicação.
 - Micro interação 120-200 ms; entrada de painel 200-300 ms; saída mais rápida.
 - Ação feita dezenas de vezes por dia não tem animação.
 - Um único momento marcante por tela: na tela QUARTO, é o modelo girando.
+- Sugestões: os grupos entram em sequência uma vez, ao informar o orçamento.
 - Com prefers-reduced-motion: modelo parado, sem cintilação.
 
 ## Legibilidade

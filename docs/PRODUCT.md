@@ -12,11 +12,19 @@ Exemplo: nada é excluído sem caminho para desfazer.
 - Sem número, só aviso de procurar técnico: cozinha aberta, vidro do chão ao teto, pé-direito
   acima de 4 m ou carga acima de 24.000 BTU/h.
 
+## Entrada e menu
+- Na primeira vez pergunta o nome, guarda só neste computador e cumprimenta; dá para trocar.
+- Menu de módulos: "Resfriação do quarto" abre a calculadora. Energia solar e off-grid (v2)
+  aparecem como "em breve", sem nada implementado.
+- Voltar ao menu não apaga o que foi preenchido.
+
+## Som
+- Bipes curtos ao digitar, trocar, confirmar e voltar. Começa ligado; o botão de som guarda a preferência.
+
 ## Telas
 - QUARTO (perguntas e modelo), RESULTADO, SUGESTÕES e DADOS (como calculamos).
 - Um só campo de lugar: UF e cidade. O clima do cálculo vem da UF (Teresina e Cuiabá: calor
   extremo) e aparece abaixo do campo.
-- Orçamento e restrições são opcionais e ficam na aba SUGESTÕES.
 
 ## Tempo agora
 - Escolhe-se a UF e depois a cidade, numa lista filtrada ao digitar (municípios do IBGE, embutidos).
@@ -25,19 +33,19 @@ Exemplo: nada é excluído sem caminho para desfazer.
 - Sem rede: última leitura marcada como antiga, ou nada. Leitura reaproveitada por 15 minutos.
 
 ## Sugestões (aba SUGESTÕES)
-- Proteções de janela: BTU/h evitado, novo total, aparelho e faixa de preço; ordem por BTU/h
-  evitado por real. A de maior efeito aparece mesmo fora do orçamento.
+- Primeiro o orçamento; sem ele nenhuma opção aparece, e 0 mostra só o que é grátis.
+- Três grupos: grátis, cabe no orçamento, investimento (obras e ar-condicionado). O que não cabe
+  some. Exceção: a proteção de janela de maior efeito, num cartão "fora do seu orçamento".
+- Todo ar-condicionado é investimento: exige orçamento acima de R$ 1.000 e do mínimo da faixa. Sem
+  preço no catálogo, diz "peça orçamento".
+- Proteções de janela: BTU/h evitado, novo total, aparelho e preço; ordem por BTU/h evitado por real.
 - Sem fachada: saem externos e película refletiva. Luz e vista: tela solar e película clara sobem.
   Aluguel: o removível sobe.
-- Janela abaixo de 10% da carga: não sugere proteção. Rotina, ventilador e ar sempre aparecem.
-
-## Catálogo ("Mais ideias")
-- Três trilhas: grátis, sem obra, obra ou investimento; cada ideia diz por que apareceu. Mitos com
-  veredito.
+- Janela abaixo de 10% da carga: não sugere proteção.
+- Cada ideia diz por que apareceu. Mitos com veredito no fim.
 - Climatizador só se a pessoa responder que o ar é seco. Telhado só sob laje ou telhado. Pintura
   externa só com parede escura ao sol. Sem fachada: sem pintura nem ar de janela. Sem furo: sem
-  split, ventilador de teto, toldo, tela solar
-  nem veneziana.
+  split, ventilador de teto, toldo, tela solar nem veneziana.
 
 ## Ofertas por orçamento
 - "ver ofertas" em cada sugestão abre no navegador padrão uma busca pronta em Mercado Livre,

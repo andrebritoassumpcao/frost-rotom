@@ -1,0 +1,65 @@
+@layer components {
+  .hub-screen {
+    padding: 4px;
+  }
+  .hub-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 16px;
+  }
+  .hub-greeting {
+    margin: 0;
+    min-width: 0;
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .hub-rename {
+    color: var(--fosforo-fraco);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .hub-rename:hover,
+  .hub-rename:focus-visible {
+    color: var(--fosforo);
+  }
+  .hub-list .hub-item {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .hub-item-name,
+  .hub-question {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .hub-item-description {
+    flex-basis: 100%;
+  }
+  .hub-item:disabled {
+    color: var(--fosforo-fraco);
+    text-shadow: none;
+    cursor: default;
+  }
+  .hub-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 32rem;
+  }
+  .hub-input {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--fundo);
+    border: 1px solid var(--fosforo-fraco);
+    font-size: 1.25rem;
+  }
+  .hub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+}

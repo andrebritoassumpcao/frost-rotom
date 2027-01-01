@@ -52,35 +52,53 @@ function ClimateNote({ climate }: { climate: Climate }) {
   );
 }
 
+function problem(text: string, rule?: "positive" | "integer"): string | null {
+  if (text.trim() === "") return null;
+  const number = parseNumber(text);
+  if (number === null) return "Digite só números, como 3,5.";
+  if (rule === "positive" && number === 0) return "Precisa ser maior que zero.";
+  if (rule === "integer" && !Number.isInteger(number)) return "Digite um número inteiro, como 2.";
+  return null;
+}
+
 function Field(props: {
+  id: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
-  optional?: boolean;
+  rule?: "positive" | "integer";
 }) {
-  const invalid = props.value.trim() !== "" && parseNumber(props.value) === null;
+  const error = problem(props.value, props.rule);
   return (
-    <label className="field">
-      <span>{props.label}</span>
+    <div className="field">
+      <label htmlFor={props.id}>{props.label}</label>
       <input
+        id={props.id}
         inputMode="decimal"
+        autoComplete="off"
         value={props.value}
-        aria-invalid={invalid}
+        aria-invalid={error !== null}
+        aria-describedby={error ? `${props.id}-error` : undefined}
         onChange={(e) => props.onChange(e.target.value)}
       />
-      {invalid && <em>Digite só números, como 3,5.</em>}
-    </label>
+      {error && (
+        <p id={`${props.id}-error`} className="error">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
 function Choices<T extends string>(props: {
   legend: string;
+  className?: string;
   options: [T, string][];
   value: T;
   onChange: (value: T) => void;
 }) {
   return (
-    <fieldset>
+    <fieldset className={props.className}>
       <legend>{props.legend}</legend>
       {props.options.map(([value, label]) => (
         <label key={value} className="choice">
@@ -110,7 +128,15 @@ function Check(props: { label: string; checked: boolean; onChange: (v: boolean) 
   );
 }
 
-export function RoomScreen({ form, update }: { form: Form; update: Update }) {
+type Props = {
+  form: Form;
+  update: Update;
+  missing: string[];
+  onFix: (item: string) => void;
+  onNext: () => void;
+};
+
+export function RoomScreen({ form, update, missing, onFix, onNext }: Props) {
   const width = positive(form.width);
   const length = positive(form.length);
   const people = parseNumber(form.people) ?? 0;
@@ -134,127 +160,176 @@ export function RoomScreen({ form, update }: { form: Form; update: Update }) {
 
   return (
     <div className="split">
-      <form className="questions" onSubmit={(e) => e.preventDefault()}>
-        <div className="row">
-          <Field label="Largura (m)" value={form.width} onChange={(width) => update({ width })} />
-          <Field
-            label="Comprimento (m)"
-            value={form.length}
-            onChange={(length) => update({ length })}
-          />
-          <Field
-            label="Pé-direito (m)"
-            value={form.ceiling}
-            onChange={(ceiling) => update({ ceiling })}
-          />
-        </div>
-        <div className="row">
-          <label className="field uf">
-            <span>UF</span>
-            <select
-              value={form.uf}
-              onChange={(e) => update({ uf: e.target.value as Form["uf"], city: "" })}
-            >
-              <option value="">—</option>
-              {Object.keys(STATES).map((uf) => (
-                <option key={uf} value={uf}>
-                  {uf}
-                </option>
-              ))}
-            </select>
-          </label>
-          <CityCombobox
-            key={form.uf}
-            uf={form.uf}
-            value={form.city}
-            onChange={(city) => update({ city })}
-          />
-        </div>
-        {form.uf && form.city && <ClimateNote climate={climateFor(form.uf, form.city)} />}
-        <label className="field">
-          <span>Para onde a janela principal está virada</span>
-          <select
-            value={form.orientation}
-            onChange={(e) => update({ orientation: e.target.value as Form["orientation"] })}
-          >
-            <option value="">Escolha</option>
-            {ORIENTATIONS.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <Check
-          label="Uso o quarto só à noite"
-          checked={form.nightUseOnly}
-          onChange={(nightUseOnly) => update({ nightUseOnly })}
-        />
-        <div className="row">
-          <Field
-            label="Largura do vidro (m)"
-            value={form.glassWidth}
-            onChange={(glassWidth) => update({ glassWidth })}
-          />
-          <Field
-            label="Altura do vidro (m)"
-            value={form.glassHeight}
-            onChange={(glassHeight) => update({ glassHeight })}
-          />
-        </div>
-        <Choices
-          legend="Proteção atual da janela"
-          options={PROTECTIONS}
-          value={form.protection}
-          onChange={(protection) => update({ protection })}
-        />
-        <Choices
-          legend="Teto"
-          options={ROOFS}
-          value={form.roof}
-          onChange={(roof) => update({ roof })}
-        />
-        <Field
-          label="Pessoas ao mesmo tempo"
-          value={form.people}
-          onChange={(people) => update({ people })}
-        />
-        <fieldset>
-          <legend>Eletrônicos ligados</legend>
-          {DEVICES.map(([device, label]) => (
-            <Check
-              key={device}
-              label={label}
-              checked={form.devices.includes(device)}
-              onChange={(on) =>
-                update({
-                  devices: on
-                    ? [...form.devices, device]
-                    : form.devices.filter((d) => d !== device),
-                })
-              }
+      <div className="ask">
+        <form className="questions" onSubmit={(e) => e.preventDefault()}>
+          <fieldset className="group">
+            <legend>Medidas e lugar</legend>
+            <div className="row sizes">
+              <Field
+                id="room-width"
+                label="Largura (m)"
+                value={form.width}
+                rule="positive"
+                onChange={(width) => update({ width })}
+              />
+              <Field
+                id="room-length"
+                label="Comprimento (m)"
+                value={form.length}
+                rule="positive"
+                onChange={(length) => update({ length })}
+              />
+              <Field
+                id="room-height"
+                label="Altura (m)"
+                value={form.ceiling}
+                rule="positive"
+                onChange={(ceiling) => update({ ceiling })}
+              />
+            </div>
+            <div className="row">
+              <label className="field uf">
+                <span>Estado</span>
+                <select
+                  id="room-uf"
+                  value={form.uf}
+                  onChange={(e) => update({ uf: e.target.value as Form["uf"], city: "" })}
+                >
+                  <option value="">—</option>
+                  {Object.keys(STATES).map((uf) => (
+                    <option key={uf} value={uf}>
+                      {uf}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <CityCombobox
+                key={form.uf}
+                uf={form.uf}
+                value={form.city}
+                onChange={(city) => update({ city })}
+              />
+            </div>
+            {form.uf && form.city && <ClimateNote climate={climateFor(form.uf, form.city)} />}
+          </fieldset>
+
+          <fieldset className="group">
+            <legend>Janela</legend>
+            <label className="field">
+              <span>Para onde a janela principal está virada</span>
+              <select
+                id="room-orientation"
+                value={form.orientation}
+                onChange={(e) => update({ orientation: e.target.value as Form["orientation"] })}
+              >
+                <option value="">Escolha</option>
+                {ORIENTATIONS.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="row">
+              <Field
+                id="glass-width"
+                label="Largura do vidro (m)"
+                value={form.glassWidth}
+                onChange={(glassWidth) => update({ glassWidth })}
+              />
+              <Field
+                id="glass-height"
+                label="Altura do vidro (m)"
+                value={form.glassHeight}
+                onChange={(glassHeight) => update({ glassHeight })}
+              />
+            </div>
+            <Choices
+              legend="Proteção atual da janela"
+              options={PROTECTIONS}
+              value={form.protection}
+              onChange={(protection) => update({ protection })}
             />
-          ))}
-        </fieldset>
-        <Field
-          label="Outros aparelhos (watts)"
-          value={form.extraWatts}
-          onChange={(extraWatts) => update({ extraWatts })}
-        />
-        <fieldset>
-          <legend>Casos especiais</legend>
-          <Check
-            label="Cozinha aberta para o quarto"
-            checked={form.openKitchen}
-            onChange={(openKitchen) => update({ openKitchen })}
+          </fieldset>
+
+          <Choices
+            className="group"
+            legend="Teto"
+            options={ROOFS}
+            value={form.roof}
+            onChange={(roof) => update({ roof })}
           />
-          <Check
-            label="Vidro do chão ao teto"
-            checked={form.floorToCeilingGlass}
-            onChange={(floorToCeilingGlass) => update({ floorToCeilingGlass })}
-          />
-        </fieldset>
-      </form>
+
+          <fieldset className="group">
+            <legend>Uso do quarto</legend>
+            <Field
+              id="room-people"
+              label="Pessoas ao mesmo tempo"
+              value={form.people}
+              rule="integer"
+              onChange={(people) => update({ people })}
+            />
+            <Check
+              label="Uso o quarto só à noite"
+              checked={form.nightUseOnly}
+              onChange={(nightUseOnly) => update({ nightUseOnly })}
+            />
+            <fieldset className="pairs">
+              <legend>Eletrônicos ligados</legend>
+              {DEVICES.map(([device, label]) => (
+                <Check
+                  key={device}
+                  label={label}
+                  checked={form.devices.includes(device)}
+                  onChange={(on) =>
+                    update({
+                      devices: on
+                        ? [...form.devices, device]
+                        : form.devices.filter((d) => d !== device),
+                    })
+                  }
+                />
+              ))}
+            </fieldset>
+            <Field
+              id="room-watts"
+              label="Outros aparelhos, em watts (opcional)"
+              value={form.extraWatts}
+              onChange={(extraWatts) => update({ extraWatts })}
+            />
+          </fieldset>
+
+          <fieldset className="group">
+            <legend>Marque se for o caso</legend>
+            <Check
+              label="Cozinha aberta para o quarto"
+              checked={form.openKitchen}
+              onChange={(openKitchen) => update({ openKitchen })}
+            />
+            <Check
+              label="Vidro do chão ao teto"
+              checked={form.floorToCeilingGlass}
+              onChange={(floorToCeilingGlass) => update({ floorToCeilingGlass })}
+            />
+          </fieldset>
+        </form>
+        <div className="step">
+          <p role="status">
+            {missing.length === 0
+              ? "Tudo preenchido."
+              : `Falta: ${missing[0]}${missing.length > 1 ? ` e mais ${missing.length - 1}` : ""}`}
+          </p>
+          {missing.length === 0 ? (
+            <button type="button" className="button" onClick={onNext}>
+              Ver resultado ›
+            </button>
+          ) : (
+            <button type="button" className="button" onClick={() => onFix(missing[0])}>
+              Ir ao campo
+            </button>
+          )}
+        </div>
+      </div>
       <RoomModel scene={scene} label={description} />
     </div>
   );

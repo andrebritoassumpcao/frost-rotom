@@ -1,5 +1,6 @@
 import { climateFor } from "../modules/cooling/climate";
 import type { Uf } from "../modules/weather/openMeteo";
+import { loadReading } from "../modules/weather/reading";
 import type { Orientation, Protection, Room } from "../modules/cooling/formula";
 
 export type Device = NonNullable<Room["devices"]>[number];
@@ -58,6 +59,13 @@ export const EMPTY_FORM: Form = {
   wall: "none",
 };
 
+/** Reabre com a última cidade consultada, para mostrar a leitura mesmo sem internet. */
+export function initialForm(): Form {
+  if (typeof localStorage === "undefined") return EMPTY_FORM;
+  const last = loadReading(localStorage);
+  return last ? { ...EMPTY_FORM, city: last.city, uf: last.uf } : EMPTY_FORM;
+}
+
 /** Aceita vírgula ou ponto. Devolve null se não for um número >= 0. */
 export function parseNumber(text: string): number | null {
   const clean = text.trim().replace(",", ".");
@@ -68,6 +76,20 @@ export function parseNumber(text: string): number | null {
 export const parseMoney = (text: string) => parseNumber(text.replace(/\./g, ""));
 
 export const positive = (text: string) => parseNumber(text) || null;
+
+/** Campo da aba QUARTO que resolve cada item de "missing". */
+export const FIELD_IDS: Record<string, string> = {
+  "largura do quarto": "room-width",
+  "comprimento do quarto": "room-length",
+  "altura do quarto": "room-height",
+  "estado e cidade": "room-uf",
+  cidade: "weather-city",
+  "lado da janela": "room-orientation",
+  "largura do vidro": "glass-width",
+  "altura do vidro": "glass-height",
+  "número de pessoas": "room-people",
+  "watts dos outros aparelhos": "room-watts",
+};
 
 /** Monta o quarto para o cálculo, ou diz o que ainda falta. */
 export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
@@ -82,12 +104,14 @@ export function buildRoom(form: Form): { room: Room } | { missing: string[] } {
   const missing: string[] = [];
   if (width === null) missing.push("largura do quarto");
   if (length === null) missing.push("comprimento do quarto");
-  if (ceiling === null) missing.push("pé-direito");
-  if (!form.uf || !form.city) missing.push("UF e cidade");
-  if (!form.orientation) missing.push("orientação da janela");
-  if (glassWidth === null || glassHeight === null) missing.push("tamanho do vidro");
+  if (ceiling === null) missing.push("altura do quarto");
+  if (!form.uf) missing.push("estado e cidade");
+  else if (!form.city) missing.push("cidade");
+  if (!form.orientation) missing.push("lado da janela");
+  if (glassWidth === null) missing.push("largura do vidro");
+  if (glassHeight === null) missing.push("altura do vidro");
   if (people === null || !Number.isInteger(people)) missing.push("número de pessoas");
-  if (watts === null) missing.push("watts informados");
+  if (watts === null) missing.push("watts dos outros aparelhos");
 
   if (
     missing.length > 0 ||
