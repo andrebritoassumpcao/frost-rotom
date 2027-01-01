@@ -91,8 +91,10 @@ test("preço do ar só onde há levantamento", () => {
   expect(big?.airConditioner?.cost).toBeNull();
 });
 
-test("sem poder furar saem o split e o ventilador de teto", () => {
+test("sem poder furar saem split, ventilador de teto, toldo e veneziana", () => {
   const r = run({ noDrill: true });
+  expect(ids(r)).not.toContain("awning");
+  expect(ids(r)).not.toContain("shutter");
   expect(r.airConditioner).toBeNull();
   expect(r.fans.map((f) => f.id)).toEqual(["standFan"]);
 });

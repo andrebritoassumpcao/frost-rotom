@@ -7,7 +7,7 @@ export type Preferences = {
   noFacade: boolean;
   keepLight: boolean;
   rented: boolean;
-  /** Sem furo: saem o split e o ventilador de teto. */
+  /** Sem furo: saem split, ventilador de teto, toldo e veneziana. */
   noDrill?: boolean;
 };
 
@@ -54,6 +54,7 @@ type Option = {
   adds: "internal" | "film" | "external" | "both";
   cost: (glassM2: number) => Cost;
   facade?: boolean;
+  needsDrill?: boolean;
   keepsLight?: boolean;
   removable?: boolean;
 };
@@ -96,6 +97,7 @@ const OPTIONS: Option[] = [
   },
   {
     id: "awning",
+    needsDrill: true,
     name: "Toldo",
     note: "Barra o sol antes do vidro. Confira o condomínio.",
     adds: "external",
@@ -113,6 +115,7 @@ const OPTIONS: Option[] = [
   },
   {
     id: "shutter",
+    needsDrill: true,
     name: "Veneziana externa",
     note: "A mais eficaz; é obra na fachada.",
     adds: "external",
@@ -163,6 +166,7 @@ export function suggest(room: Room, preferences: Preferences): Suggestions | nul
   const found: { option: Option; solution: Solution }[] = [];
   for (const option of options) {
     if (preferences.noFacade && option.facade) continue;
+    if (preferences.noDrill && option.needsDrill) continue;
     if (option.adds === "both" && current !== "none") continue;
     const protection = protectionAfter(current, option.adds);
     if (!protection) continue;

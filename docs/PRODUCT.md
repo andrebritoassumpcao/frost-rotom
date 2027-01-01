@@ -36,7 +36,7 @@ Exemplo: nada é excluído sem caminho para desfazer.
   veredito.
 - Climatizador só se a pessoa responder que o ar é seco. Telhado só sob laje ou telhado. Pintura
   externa só com parede escura ao sol. Sem fachada: sem pintura nem ar de janela. Sem furo: sem
-  split nem ventilador de teto.
+  split, ventilador de teto, toldo nem veneziana.
 
 ## Ofertas por orçamento
 - "ver ofertas" em cada sugestão abre no navegador padrão uma busca pronta em Mercado Livre,
