@@ -7,9 +7,9 @@
 - [x] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 5: último cálculo e mascote prontos; falta o instalador.
+Fase 5: instalador 1.0.0 testado no PC do André; falta o merge e o PC do primo.
 ## Próximo passo exato
-Fase 5: fonte, ícone e instalador nos dois PCs.
+Instalar e testar no PC do primo.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.
