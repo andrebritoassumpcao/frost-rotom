@@ -7,7 +7,7 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 4a: sugestões de janela, ventilador e ar, aguardando aprovação.
+Fase 4a e ofertas por orçamento testadas no Windows; falta PR e merge.
 ## Próximo passo exato
 Fase 4b: resto do catálogo, mitos e climatizador.
 ## Pendências e decisões
