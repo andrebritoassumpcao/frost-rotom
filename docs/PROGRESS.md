@@ -3,13 +3,13 @@
 - [x] 0. Base: Vite + Tauri, janela vazia abrindo no Windows (01/01/2027)
 - [x] 1. Instalador `.exe` funcionando offline no PC do André (primo: ver pendências)
 - [x] 2. Cálculo, sem tela
-- [ ] 3. Perguntas e resultado
+- [x] 3. Perguntas e resultado
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 3 (falta conferência visual) e temperatura atual (Open-Meteo), aguardando aprovação.
+Fase 4a e ofertas por orçamento testadas no Windows; falta PR e merge.
 ## Próximo passo exato
-Fase 4 (catálogo, mitos e ordenação), após aprovação da Fase 3.
+Fase 4b: resto do catálogo, mitos e climatizador.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.

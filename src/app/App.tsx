@@ -6,6 +6,7 @@ import { buildRoom, EMPTY_FORM, positive, type Form } from "../ui/form";
 import { btu } from "../ui/format";
 import { ResultScreen } from "../ui/ResultScreen";
 import { RoomScreen } from "../ui/RoomScreen";
+import { SuggestionsScreen } from "../ui/SuggestionsScreen";
 import { useWeather } from "../ui/useWeather";
 import { WeatherReadout } from "../ui/WeatherReadout";
 
@@ -53,7 +54,13 @@ export function App() {
         {tab === "RESULTADO" && (
           <ResultScreen result={result} missing={"missing" in built ? built.missing : []} />
         )}
-        {tab === "SUGESTÕES" && <p>As sugestões para refrescar chegam na próxima fase.</p>}
+        {tab === "SUGESTÕES" && (
+          <SuggestionsScreen
+            room={"room" in built ? built.room : null}
+            form={form}
+            update={update}
+          />
+        )}
         {tab === "DADOS" && <DataScreen />}
       </main>
       <WeatherReadout weather={weather} />

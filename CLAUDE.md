@@ -16,7 +16,7 @@ App desktop (Tauri, Windows primeiro), que funciona offline, que estima os BTUs 
 
 - Regra de negócio fica em src/modules (TypeScript puro), nunca em componente.
 - Fatores e preços ficam num único arquivo de constantes por módulo.
-- Sem servidor próprio, login ou banco. Única rede: Open-Meteo, só para exibir o tempo. Rust só a casca do Tauri.
+- Sem servidor próprio, login ou banco. Rede do app: só Open-Meteo, para exibir o tempo; ofertas abrem no navegador. Rust só a casca do Tauri.
 - Dependência nova: explicar o motivo e pedir aprovação antes.
 - Mudou regra de negócio ou comportamento do app: atualizar na mesma entrega o doc em docs/ (PRODUCT, DESIGN ou SECURITY), curto, só o que mudou. Mudança só interna não precisa.
 
