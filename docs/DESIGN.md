@@ -26,7 +26,8 @@ Uma linha acima do rodapé; leitura antiga em `fosforo-fraco` e marcada em texto
 devagar e construído conforme o usuário preenche.
 - Piso e paredes pelas dimensões.
 - Janela na parede certa e sol conforme a orientação.
-- Cama, pessoas e eletrônicos simples.
+- Cama, pessoas e eletrônicos reconhecíveis (TV, PC, videogame, frigobar), em linhas simples e
+  desenhos próprios; pessoas sem rosto.
 
 3D simples e leve: decidido na Fase 3 usar SVG com projeção própria, sem dependência (Three.js só
 se um dia precisar de luz, sombra ou câmera livre).
