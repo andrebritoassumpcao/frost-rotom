@@ -31,16 +31,11 @@ Exemplo: nada é excluído sem caminho para desfazer.
   Aluguel: o removível sobe.
 - Janela abaixo de 10% da carga: não sugere proteção. Rotina, ventilador e ar sempre aparecem.
 
-## Ideia para depois: ofertas por orçamento (não implementada)
-- Botão "ver ofertas" em cada sugestão (ventilador de teto, split inverter no degrau recomendado,
-  blackout, película etc.), abrindo no navegador padrão uma busca pronta em Mercado Livre, Amazon e
-  Zoom/Buscapé, com o termo certo e o orçamento máximo informado.
-- Sem API de preços na v1: a do Mercado Livre exige app com OAuth e restringe preço de anúncio de
-  terceiros; as de afiliados (Lomadee) exigem cadastro, chave e aprovação; raspagem é frágil e pode
-  violar termos.
-- A estimativa no app continua nas faixas do catálogo, filtradas pelo orçamento.
+## Ofertas por orçamento
+- "ver ofertas" em cada sugestão abre no navegador padrão uma busca pronta em Mercado Livre,
+  Amazon, Zoom e Buscapé. O orçamento filtra o preço só no Mercado Livre e na Amazon.
+- O app não consulta preço: a estimativa continua nas faixas do catálogo. API do Mercado Livre
+  (OAuth, preço de terceiros restrito), afiliados (cadastro e chave) e raspagem ficaram fora.
 - Para preço ao vivo no futuro, avaliar primeiro um app pessoal no DevCenter do Mercado Livre.
-- Ao implementar: confirmar o filtro de preço na busca de cada site; abrir o navegador pede um
-  plugin do Tauri (dependência nova, com aprovação).
 
 ## Fora do escopo

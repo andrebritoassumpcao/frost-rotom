@@ -2,11 +2,14 @@ import type { Room } from "../modules/cooling/formula";
 import { suggest, type Cost, type Extra, type Solution } from "../modules/cooling/solutions";
 import { parseMoney, type Form } from "./form";
 import { btu } from "./format";
+import { OfferLinks } from "./OfferLinks";
 
 const money = (cost: Cost | null) =>
   cost ? `R$ ${btu(cost.min)}–${btu(cost.max)}` : "sem preço levantado: peça orçamento";
 
-function WindowCard({ solution, title }: { solution: Solution; title?: string }) {
+type CardProps = { solution: Solution; title?: string; budget: number | null };
+
+function WindowCard({ solution, title, budget }: CardProps) {
   const device = solution.newFrontier
     ? `${btu(solution.newFrontier[0])} ou ${btu(solution.newFrontier[1])}`
     : btu(solution.newTier);
@@ -24,11 +27,12 @@ function WindowCard({ solution, title }: { solution: Solution; title?: string })
         {solution.overBudget && " · acima do orçamento"}
       </p>
       <p className="dim">{solution.note}</p>
+      <OfferLinks id={solution.id} budget={budget} />
     </li>
   );
 }
 
-function ExtraCard({ extra }: { extra: Extra }) {
+function ExtraCard({ extra, budget }: { extra: Extra; budget: number | null }) {
   return (
     <li className="card">
       <h3>{extra.name}</h3>
@@ -37,6 +41,7 @@ function ExtraCard({ extra }: { extra: Extra }) {
         {extra.overBudget && " · acima do orçamento"}
       </p>
       <p className="dim">{extra.note}</p>
+      <OfferLinks id={extra.id} tier={extra.tier} budget={budget} />
     </li>
   );
 }
@@ -45,8 +50,9 @@ type Props = { room: Room | null; form: Form; update: (changes: Partial<Form>) =
 
 export function SuggestionsScreen({ room, form, update }: Props) {
   if (!room) return <p>Preencha a aba QUARTO para ver as sugestões.</p>;
+  const budget = parseMoney(form.budget);
   const result = suggest(room, {
-    budget: parseMoney(form.budget),
+    budget,
     noFacade: form.noFacade,
     keepLight: form.keepLight,
     rented: form.rented,
@@ -94,7 +100,7 @@ export function SuggestionsScreen({ room, form, update }: Props) {
       )}
       <ul className="cards">
         {result.ranked.map((s) => (
-          <WindowCard key={s.id} solution={s} />
+          <WindowCard key={s.id} solution={s} budget={budget} />
         ))}
       </ul>
       {result.windowMatters && result.ranked.length === 0 && (
@@ -103,16 +109,16 @@ export function SuggestionsScreen({ room, form, update }: Props) {
 
       {result.biggest && (
         <ul className="cards">
-          <WindowCard solution={result.biggest} title="Maior efeito" />
+          <WindowCard solution={result.biggest} title="Maior efeito" budget={budget} />
         </ul>
       )}
 
       <h2>Conforto</h2>
       <ul className="cards">
         {result.fans.map((extra) => (
-          <ExtraCard key={extra.id} extra={extra} />
+          <ExtraCard key={extra.id} extra={extra} budget={budget} />
         ))}
-        <ExtraCard extra={result.airConditioner} />
+        <ExtraCard extra={result.airConditioner} budget={budget} />
       </ul>
       <p className="dim">Preços são faixas de referência e variam por cidade. Peça orçamento.</p>
     </section>

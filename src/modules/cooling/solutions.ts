@@ -30,6 +30,8 @@ export type Extra = {
   note: string;
   cost: Cost | null;
   overBudget: boolean;
+  /** Degrau do aparelho, só no ar-condicionado. */
+  tier?: number;
 };
 
 export type Suggestions = {
@@ -215,11 +217,14 @@ export function suggest(room: Room, preferences: Preferences): Suggestions | nul
     biggest,
     windowMatters,
     fans,
-    airConditioner: extra(
+    airConditioner: {
+      tier: base.recommended,
+      ...extra(
       "airConditioner",
       `Ar-condicionado inverter de ${base.recommended.toLocaleString("pt-BR")} BTU/h`,
       "O único que baixa temperatura e umidade de forma controlada.",
       K.AC_PRICES[base.recommended],
-    ),
+      ),
+    },
   };
 }

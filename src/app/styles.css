@@ -197,6 +197,17 @@
     border: 1px solid var(--fosforo-fraco);
     padding: 8px 12px;
   }
+  .offers button {
+    margin: 4px 8px 0 0;
+    padding: 0 8px;
+    border: 1px solid var(--fosforo-fraco);
+    cursor: pointer;
+  }
+  .offers button:hover {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
   .headline {
     font-size: 2.5rem;
     font-weight: 700;
