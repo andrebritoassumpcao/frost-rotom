@@ -28,6 +28,11 @@ devagar e construído conforme o usuário preenche.
 3D simples e leve. Na Fase 3, comparar CSS 3D / SVG isométrico com Three.js.
 Nenhuma dependência pesada sem aprovação do André.
 
+## Ícone e logo (fase de acabamento)
+Frost Rotom (Pokémon) em verde fósforo, estilo CRT/Pip-Boy, no lugar dos ícones provisórios.
+A arte é um arquivo fornecido pelo André; o Claude não desenha o personagem.
+Uso pessoal do André e do primo, sem venda nem publicação.
+
 ## Tokens (valores iniciais, a ajustar na Fase 3)
 - Cores: `fundo` #050a06 (tela), `fosforo` #3dff7a (texto, linhas, seleção), `fosforo-fraco` #1f9e4c
   (secundário, divisórias), `moldura` #161a17 (carcaça). Texto sobre a barra selecionada usa `fundo`.
