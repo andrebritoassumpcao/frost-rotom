@@ -7,7 +7,7 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 4b: catálogo, mitos e climatizador, aguardando conferência.
+Fase 4b conferida no Windows; falta PR e merge.
 ## Próximo passo exato
 Fase 5 (acabamento), após aprovação da 4b.
 ## Pendências e decisões

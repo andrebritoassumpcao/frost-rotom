@@ -7,7 +7,7 @@ export type Preferences = {
   noFacade: boolean;
   keepLight: boolean;
   rented: boolean;
-  /** Sem furo: saem split, ventilador de teto, toldo e veneziana. */
+  /** Sem furo: saem split, ventilador de teto, toldo, tela solar e veneziana. */
   noDrill?: boolean;
 };
 
@@ -106,6 +106,7 @@ const OPTIONS: Option[] = [
   },
   {
     id: "solarScreen",
+    needsDrill: true,
     name: "Tela solar externa",
     note: "Sombreia por fora e deixa ver através. Confira o condomínio.",
     adds: "external",

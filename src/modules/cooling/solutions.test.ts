@@ -91,10 +91,13 @@ test("preço do ar só onde há levantamento", () => {
   expect(big?.airConditioner?.cost).toBeNull();
 });
 
-test("sem poder furar saem split, ventilador de teto, toldo e veneziana", () => {
+test("sem poder furar saem split, ventilador de teto, toldo, tela e veneziana", () => {
   const r = run({ noDrill: true });
   expect(ids(r)).not.toContain("awning");
   expect(ids(r)).not.toContain("shutter");
+  expect(ids(r)).not.toContain("solarScreen");
+  // Nenhum externo sobra, nem como "maior efeito".
+  expect(["awning", "solarScreen", "shutter"]).not.toContain(r.biggest?.id);
   expect(r.airConditioner).toBeNull();
   expect(r.fans.map((f) => f.id)).toEqual(["standFan"]);
 });
