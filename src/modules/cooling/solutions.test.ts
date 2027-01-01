@@ -86,7 +86,13 @@ test("janela sem peso no total não recebe película nem toldo", () => {
 });
 
 test("preço do ar só onde há levantamento", () => {
-  expect(run().airConditioner.cost).toEqual({ min: 2939, max: 3499 });
+  expect(run().airConditioner?.cost).toEqual({ min: 2939, max: 3499 });
   const big = suggest({ ...rio, widthM: 4, lengthM: 6 }, any);
-  expect(big?.airConditioner.cost).toBeNull();
+  expect(big?.airConditioner?.cost).toBeNull();
+});
+
+test("sem poder furar saem o split e o ventilador de teto", () => {
+  const r = run({ noDrill: true });
+  expect(r.airConditioner).toBeNull();
+  expect(r.fans.map((f) => f.id)).toEqual(["standFan"]);
 });

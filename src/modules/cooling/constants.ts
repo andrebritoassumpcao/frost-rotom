@@ -74,3 +74,15 @@ export const AC_PRICES: Partial<Record<number, readonly [number, number]>> = {
 
 // Abaixo desta fração do total, não vale empurrar proteção de janela.
 export const MIN_WINDOW_SHARE = 0.1;
+
+// Catálogo (seção 8). "perM2" multiplica pela área do teto; paredes ficam por m².
+export const CATALOG_PRICES = {
+  sealing: [20, 200], // por quarto (estimativa)
+  evaporative: [385, 773],
+  roofBlanket: [25, 70], // instalado, por m²
+  roofInsulation: [60, 250], // por m² (estimativa)
+  roofPaint: [15, 45], // por m² (estimativa)
+  wallPaint: [25, 70], // por m² (estimativa)
+  windowAc: [1300, 1800],
+} as const;
+export const PORTABLE_AC_FROM = 2079; // 12.000 BTU/h, exemplo de preço inicial

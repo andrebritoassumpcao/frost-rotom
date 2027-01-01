@@ -27,6 +27,9 @@ export type Form = {
   noFacade: boolean;
   keepLight: boolean;
   rented: boolean;
+  noDrill: boolean;
+  air: "dry" | "humid" | "";
+  wall: "none" | "light" | "dark";
 };
 
 export const EMPTY_FORM: Form = {
@@ -50,6 +53,9 @@ export const EMPTY_FORM: Form = {
   noFacade: false,
   keepLight: false,
   rented: false,
+  noDrill: false,
+  air: "",
+  wall: "none",
 };
 
 /** Aceita vírgula ou ponto. Devolve null se não for um número >= 0. */

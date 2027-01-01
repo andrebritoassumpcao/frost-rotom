@@ -12,6 +12,15 @@ const TERMS: Record<string, string[]> = {
   shutter: ["veneziana externa"],
   standFan: ["ventilador de mesa"],
   ceilingFan: ["ventilador de teto"],
+  sealing: ["fita de vedação para porta e janela"],
+  led: ["lâmpada led"],
+  evaporative: ["climatizador evaporativo"],
+  roofPaint: ["tinta térmica para telhado"],
+  roofBlanket: ["manta térmica aluminizada"],
+  roofInsulation: ["isolamento térmico EPS para forro"],
+  wallPaint: ["tinta branca externa"],
+  windowAc: ["ar condicionado de janela"],
+  portableAc: ["ar condicionado portátil"],
 };
 
 /** Termos de busca de uma sugestão. O ar-condicionado leva o degrau recomendado. */

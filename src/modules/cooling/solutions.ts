@@ -7,6 +7,8 @@ export type Preferences = {
   noFacade: boolean;
   keepLight: boolean;
   rented: boolean;
+  /** Sem furo: saem o split e o ventilador de teto. */
+  noDrill?: boolean;
 };
 
 export type Cost = { min: number; max: number };
@@ -41,7 +43,8 @@ export type Suggestions = {
   biggest: Solution | null;
   windowMatters: boolean;
   fans: Extra[];
-  airConditioner: Extra;
+  /** null quando não dá para furar. */
+  airConditioner: Extra | null;
 };
 
 type Option = {
@@ -211,20 +214,23 @@ export function suggest(room: Room, preferences: Preferences): Suggestions | nul
     extra("ceilingFan", "Ventilador de teto", fanNote, K.PRICES.ceilingFan),
   ];
   if (!preferences.rented) fans.reverse();
+  const allowed = preferences.noDrill ? fans.filter((f) => f.id !== "ceilingFan") : fans;
 
   return {
     ranked,
     biggest,
     windowMatters,
-    fans,
-    airConditioner: {
-      tier: base.recommended,
-      ...extra(
-      "airConditioner",
-      `Ar-condicionado inverter de ${base.recommended.toLocaleString("pt-BR")} BTU/h`,
-      "O único que baixa temperatura e umidade de forma controlada.",
-      K.AC_PRICES[base.recommended],
-      ),
-    },
+    fans: allowed,
+    airConditioner: preferences.noDrill
+      ? null
+      : {
+          tier: base.recommended,
+          ...extra(
+            "airConditioner",
+            `Ar-condicionado inverter de ${base.recommended.toLocaleString("pt-BR")} BTU/h`,
+            "O único que baixa temperatura e umidade de forma controlada.",
+            K.AC_PRICES[base.recommended],
+          ),
+        },
   };
 }

@@ -1,5 +1,7 @@
+import { catalog } from "../modules/cooling/catalog";
 import type { Room } from "../modules/cooling/formula";
 import { suggest, type Cost, type Extra, type Solution } from "../modules/cooling/solutions";
+import { CatalogSection } from "./CatalogSection";
 import { parseMoney, type Form } from "./form";
 import { btu } from "./format";
 import { OfferLinks } from "./OfferLinks";
@@ -51,18 +53,23 @@ type Props = { room: Room | null; form: Form; update: (changes: Partial<Form>) =
 export function SuggestionsScreen({ room, form, update }: Props) {
   if (!room) return <p>Preencha a aba QUARTO para ver as sugestões.</p>;
   const budget = parseMoney(form.budget);
-  const result = suggest(room, {
+  const answers = {
     budget,
     noFacade: form.noFacade,
     keepLight: form.keepLight,
     rented: form.rented,
-  });
+    noDrill: form.noDrill,
+    air: form.air,
+    wall: form.wall,
+  };
+  const result = suggest(room, answers);
   if (!result) return <p>Este caso está fora do que o app calcula. Veja a aba RESULTADO.</p>;
 
   const toggles = [
     ["noFacade", "Não posso mexer na fachada"],
     ["keepLight", "Quero manter luz e vista"],
     ["rented", "Imóvel alugado"],
+    ["noDrill", "Não posso furar"],
   ] as const;
 
   return (
@@ -86,9 +93,28 @@ export function SuggestionsScreen({ room, form, update }: Props) {
             <span>{label}</span>
           </label>
         ))}
+        <label className="field">
+          <span>Como é o ar na sua cidade?</span>
+          <select value={form.air} onChange={(e) => update({ air: e.target.value as Form["air"] })}>
+            <option value="">Não sei</option>
+            <option value="dry">Seco</option>
+            <option value="humid">Úmido ou litoral</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Parede de fora pega sol?</span>
+          <select
+            value={form.wall}
+            onChange={(e) => update({ wall: e.target.value as Form["wall"] })}
+          >
+            <option value="none">Não ou não sei</option>
+            <option value="light">Sim, e é clara</option>
+            <option value="dark">Sim, e é escura</option>
+          </select>
+        </label>
       </div>
 
-      <h2>Grátis, hoje</h2>
+      <h2>Comece por aqui, de graça</h2>
       <p>
         Feche cortina ou veneziana antes de o sol bater. Abra à noite se estiver mais fresco lá
         fora. Desligue o que não estiver usando.
@@ -118,8 +144,9 @@ export function SuggestionsScreen({ room, form, update }: Props) {
         {result.fans.map((extra) => (
           <ExtraCard key={extra.id} extra={extra} budget={budget} />
         ))}
-        <ExtraCard extra={result.airConditioner} budget={budget} />
+        {result.airConditioner && <ExtraCard extra={result.airConditioner} budget={budget} />}
       </ul>
+      <CatalogSection catalog={catalog(room, answers)} budget={budget} />
       <p className="dim">Preços são faixas de referência e variam por cidade. Peça orçamento.</p>
     </section>
   );
