@@ -32,7 +32,12 @@
       "Read(./.env.production)",
       "Read(./secrets/**)",
       "Bash(git push --force *)",
-      "Bash(git push -f *)"
+      "Bash(git push -f *)",
+      "Bash(git *--upload-pack*)",
+      "Bash(git *--receive-pack*)",
+      "Bash(git *--exec*)",
+      "Bash(git push *+*)",
+      "Bash(git push *--force*)"
     ]
   },
   "hooks": {

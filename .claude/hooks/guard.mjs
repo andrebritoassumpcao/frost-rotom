@@ -12,6 +12,10 @@ if (tool_name === "Bash") {
   const rules = [
     [/\brm\s+-[a-z]*(rf|fr)[a-z]*\s+(\/|~|\$HOME)(\s|$)/i, "apagar raiz ou home"],
     [/\bgit\s+push\b.*(\s--force(\s|$)|\s-f(\s|$))/, "push forçado"],
+    [/\bgit\b.*\s--(upload-pack|receive-pack|exec)(=|\s)/, "opção do git que executa outro programa"],
+    [/\bgit\s+-c\s/, "configuração inline do git"],
+    [/\bgit\s+push\b.*(\s\+|--force)/, "push forçado"],
+    [/\bgit\s+clone\b.*\s--(config|template|recurse-submodules)/, "clone com configuração ou template"],
     [/\bgit\s+commit\b.*--no-verify/, "pular verificações do git"],
     [/\b(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z)?sh\b/, "script remoto direto no shell"],
     [/\bdrop\s+(database|schema|table)\b/i, "comando destrutivo de banco"],
