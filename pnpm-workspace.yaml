@@ -1,3 +1,4 @@
-allowBuilds:
-  sharp: false
-  unrs-resolver: false
+# Espera 3 dias antes de aceitar uma versão recém-publicada
+minimumReleaseAge: 4320
+blockExoticSubdeps: true
+trustPolicy: no-downgrade

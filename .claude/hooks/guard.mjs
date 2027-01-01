@@ -1,0 +1,25 @@
+// Bloqueia ações que nunca devem acontecer. Saída 2 = bloqueado.
+import { existsSync, readFileSync } from "node:fs";
+
+const { tool_name, tool_input = {} } = JSON.parse(readFileSync(0, "utf8"));
+const block = (why) => {
+  console.error(`Bloqueado pelo guard: ${why}`);
+  process.exit(2);
+};
+
+if (tool_name === "Bash") {
+  const cmd = tool_input.command ?? "";
+  const rules = [
+    [/\brm\s+-[a-z]*(rf|fr)[a-z]*\s+(\/|~|\$HOME)(\s|$)/i, "apagar raiz ou home"],
+    [/\bgit\s+push\b.*(\s--force(\s|$)|\s-f(\s|$))/, "push forçado"],
+    [/\bgit\s+commit\b.*--no-verify/, "pular verificações do git"],
+    [/\b(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z)?sh\b/, "script remoto direto no shell"],
+    [/\bdrop\s+(database|schema|table)\b/i, "comando destrutivo de banco"],
+  ];
+  for (const [re, why] of rules) if (re.test(cmd)) block(why);
+} else {
+  const path = (tool_input.file_path ?? "").replaceAll("\\", "/");
+  if (/(^|\/)\.env(\.(local|production))?$/.test(path)) block("arquivo de segredos");
+  if (/\/\.claude\/(hooks\/|settings)/.test(path)) block("o agente não altera as próprias travas");
+  if (/\/drizzle\/.*\.sql$/.test(path) && existsSync(path)) block("migração já criada");
+}
