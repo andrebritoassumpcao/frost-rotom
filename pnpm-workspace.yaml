@@ -1,4 +1,4 @@
-# Espera 3 dias antes de aceitar uma versão recém-publicada
-minimumReleaseAge: 4320
+# Espera 7 dias antes de aceitar uma versão recém-publicada
+minimumReleaseAge: 10080
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
