@@ -1,6 +1,6 @@
 import * as K from "./constants";
 import type { Room } from "./formula";
-import type { Preferences } from "./solutions";
+import { exceedsBudget, type Preferences } from "./solutions";
 
 export type Track = "free" | "noWork" | "work";
 
@@ -14,6 +14,9 @@ export type CatalogItem = {
   /** Por que aparece para este quarto. */
   why: string;
   price: string;
+  /** Mínimo em reais; zero é grátis e null é custo baixo sem preço levantado. */
+  minCost: number | null;
+  airConditioner?: boolean;
   overBudget: boolean;
 };
 
@@ -33,10 +36,10 @@ const range = ([min, max]: readonly [number, number], unit = "") =>
 
 export function catalog(room: Room, answers: Answers): Catalog {
   const items: CatalogItem[] = [];
-  const add = (item: Omit<CatalogItem, "overBudget">, minCost?: number) =>
+  const add = (item: Omit<CatalogItem, "overBudget">) =>
     items.push({
       ...item,
-      overBudget: answers.budget !== null && minCost !== undefined && minCost > answers.budget,
+      overBudget: exceedsBudget(item.minCost, answers.budget, item.airConditioner),
     });
   const area = room.widthM * room.lengthM;
   const byArea = ([min, max]: readonly [number, number]) =>
@@ -52,6 +55,7 @@ export function catalog(room: Room, answers: Answers): Catalog {
     caveat: "Pense em segurança, mosquito e ruído.",
     why: "Vale para qualquer quarto.",
     price: "R$ 0",
+    minCost: 0,
   });
   add({
     id: "habits",
@@ -62,6 +66,7 @@ export function catalog(room: Room, answers: Answers): Catalog {
     caveat: "É complemento, não resolve sozinho.",
     why: "Vale para qualquer quarto.",
     price: "R$ 0",
+    minCost: 0,
   });
   add({
     id: "led",
@@ -72,36 +77,33 @@ export function catalog(room: Room, answers: Answers): Catalog {
     caveat: "Só faz diferença se ainda houver incandescente.",
     why: "Vale para qualquer quarto.",
     price: "custo baixo",
+    minCost: null,
   });
-  add(
-    {
-      id: "sealing",
-      track: "noWork",
-      name: "Vedar frestas",
-      how: "Fita ou rodinho de vedação em porta e janela.",
-      effect: "Segura o ar frio quando há ar-condicionado.",
-      caveat: "Com climatizador, o quarto precisa de janela entreaberta.",
-      why: "Ajuda sempre que há ar-condicionado e fresta.",
-      price: range(K.CATALOG_PRICES.sealing),
-    },
-    K.CATALOG_PRICES.sealing[0],
-  );
+  add({
+    id: "sealing",
+    track: "noWork",
+    name: "Vedar frestas",
+    how: "Fita ou rodinho de vedação em porta e janela.",
+    effect: "Segura o ar frio quando há ar-condicionado.",
+    caveat: "Com climatizador, o quarto precisa de janela entreaberta.",
+    why: "Ajuda sempre que há ar-condicionado e fresta.",
+    price: range(K.CATALOG_PRICES.sealing),
+    minCost: K.CATALOG_PRICES.sealing[0],
+  });
 
   const evaporative = answers.air === "dry" ? "shown" : answers.air ? "blockedHumid" : "askAir";
   if (evaporative === "shown") {
-    add(
-      {
-        id: "evaporative",
-        track: "noWork",
-        name: "Climatizador evaporativo",
-        how: "Esfria o ar evaporando água; use com a janela entreaberta.",
-        effect: "Funciona em ar seco, com umidade da tarde abaixo de 50–60%.",
-        caveat: "Não é ar-condicionado e não se compara por BTU. Fechado ou úmido, dá mofo.",
-        why: "Você respondeu que o ar é seco.",
-        price: range(K.CATALOG_PRICES.evaporative),
-      },
-      K.CATALOG_PRICES.evaporative[0],
-    );
+    add({
+      id: "evaporative",
+      track: "noWork",
+      name: "Climatizador evaporativo",
+      how: "Esfria o ar evaporando água; use com a janela entreaberta.",
+      effect: "Funciona em ar seco, com umidade da tarde abaixo de 50–60%.",
+      caveat: "Não é ar-condicionado e não se compara por BTU. Fechado ou úmido, dá mofo.",
+      why: "Você respondeu que o ar é seco.",
+      price: range(K.CATALOG_PRICES.evaporative),
+      minCost: K.CATALOG_PRICES.evaporative[0],
+    });
   }
 
   if (room.roof !== "betweenFloors") {
@@ -112,19 +114,17 @@ export function catalog(room: Room, answers: Answers): Catalog {
       effect: string,
       price: readonly [number, number],
     ) =>
-      add(
-        {
-          id,
-          track: "work",
-          name,
-          how,
-          effect,
-          caveat: `Percentual é do calor que passa pela cobertura, não graus no quarto.${rentNote}`,
-          why: "Seu quarto está sob laje ou telhado.",
-          price: `${range(byArea(price))} para ${money(area)} m²`,
-        },
-        byArea(price)[0],
-      );
+      add({
+        id,
+        track: "work",
+        name,
+        how,
+        effect,
+        caveat: `Percentual é do calor que passa pela cobertura, não graus no quarto.${rentNote}`,
+        why: "Seu quarto está sob laje ou telhado.",
+        price: `${range(byArea(price))} para ${money(area)} m²`,
+        minCost: byArea(price)[0],
+      });
     roof(
       "roofPaint",
       "Pintura refletiva no telhado ou laje",
@@ -159,37 +159,37 @@ export function catalog(room: Room, answers: Answers): Catalog {
       caveat: `Confira o condomínio.${rentNote}`,
       why: "Sua parede externa pega sol e é escura.",
       price: range(K.CATALOG_PRICES.wallPaint, "/m²"),
+      // Sem a área da parede, a referência é o mínimo por m².
+      minCost: K.CATALOG_PRICES.wallPaint[0],
     });
   }
 
   if (!answers.noFacade) {
-    add(
-      {
-        id: "windowAc",
-        track: "work",
-        name: "Ar-condicionado de janela",
-        how: "Só compensa se já existir a abertura na parede.",
-        effect: "Baixa temperatura e umidade.",
-        caveat: "Gasta cerca de 80% mais energia por ano que um split de 9.000.",
-        why: "Alternativa ao split.",
-        price: range(K.CATALOG_PRICES.windowAc),
-      },
-      K.CATALOG_PRICES.windowAc[0],
-    );
+    add({
+      id: "windowAc",
+      track: "work",
+      name: "Ar-condicionado de janela",
+      how: "Só compensa se já existir a abertura na parede.",
+      effect: "Baixa temperatura e umidade.",
+      caveat: "Gasta cerca de 80% mais energia por ano que um split de 9.000.",
+      why: "Alternativa ao split.",
+      price: range(K.CATALOG_PRICES.windowAc),
+      minCost: K.CATALOG_PRICES.windowAc[0],
+      airConditioner: true,
+    });
   }
-  add(
-    {
-      id: "portableAc",
-      track: "noWork",
-      name: "Ar-condicionado portátil",
-      how: "Fica no chão, com o duto saindo pela janela.",
-      effect: "Baixa temperatura e umidade, com menos eficiência.",
-      caveat: "Barulhento. Escolha só se não der para instalar outro.",
-      why: answers.noDrill ? "Você não pode furar." : "Alternativa sem obra.",
-      price: `a partir de R$ ${money(K.PORTABLE_AC_FROM)}`,
-    },
-    K.PORTABLE_AC_FROM,
-  );
+  add({
+    id: "portableAc",
+    track: "noWork",
+    name: "Ar-condicionado portátil",
+    how: "Fica no chão, com o duto saindo pela janela.",
+    effect: "Baixa temperatura e umidade, com menos eficiência.",
+    caveat: "Barulhento. Escolha só se não der para instalar outro.",
+    why: answers.noDrill ? "Você não pode furar." : "Alternativa sem obra.",
+    price: `a partir de R$ ${money(K.PORTABLE_AC_FROM)}`,
+    minCost: K.PORTABLE_AC_FROM,
+    airConditioner: true,
+  });
 
   return { items, evaporative };
 }

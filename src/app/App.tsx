@@ -1,80 +1,60 @@
 import { useState } from "react";
-import { calculate } from "../modules/cooling/formula";
-import { loadReading } from "../modules/weather/reading";
-import { DataScreen } from "../ui/DataScreen";
-import { buildRoom, EMPTY_FORM, positive, type Form } from "../ui/form";
-import { btu } from "../ui/format";
-import { ResultScreen } from "../ui/ResultScreen";
-import { RoomScreen } from "../ui/RoomScreen";
-import { SuggestionsScreen } from "../ui/SuggestionsScreen";
-import { useWeather } from "../ui/useWeather";
-import { WeatherReadout } from "../ui/WeatherReadout";
+import { MODULES } from "../modules/app/modules";
+import { goHub, initialView, openModule } from "../modules/app/navigation";
+import { loadName, saveName } from "../modules/app/profile";
+import { CoolingModule } from "../ui/CoolingModule";
+import { initialForm, type Form } from "../ui/form";
+import { HubScreen } from "../ui/hub/HubScreen";
+import { NameScreen } from "../ui/hub/NameScreen";
+import { MuteButton } from "../ui/sound/MuteButton";
+import { useUiSounds } from "../ui/sound/useUiSounds";
 
-const TABS = ["QUARTO", "RESULTADO", "SUGESTÕES", "DADOS"] as const;
-type Tab = (typeof TABS)[number];
-
-/** Reabre com a última cidade consultada, para mostrar a leitura mesmo sem internet. */
-function initialForm(): Form {
-  if (typeof localStorage === "undefined") return EMPTY_FORM;
-  const last = loadReading(localStorage);
-  return last ? { ...EMPTY_FORM, city: last.city, uf: last.uf } : EMPTY_FORM;
-}
+const savedName = () => (typeof localStorage === "undefined" ? null : loadName(localStorage));
 
 export function App() {
-  const [tab, setTab] = useState<Tab>("QUARTO");
+  const [name, setName] = useState(savedName);
+  const [view, setView] = useState(() => initialView(name));
+  // Fica aqui para não se perder ao voltar ao menu.
   const [form, setForm] = useState<Form>(initialForm);
-  const weather = useWeather(form.city, form.uf);
-  const update = (changes: Partial<Form>) => setForm((f) => ({ ...f, ...changes }));
-
-  const built = buildRoom(form);
-  const result = "room" in built ? calculate(built.room) : null;
-  const width = positive(form.width);
-  const length = positive(form.length);
-  const area = width && length ? `${(width * length).toLocaleString("pt-BR")} m²` : "—";
+  const { muted, toggleMuted } = useUiSounds();
+  const toHub = () => setView(goHub());
 
   return (
     <div className="terminal">
-      <header>
-        <h1 className="sr-only">Frost Rotom</h1>
-        <nav aria-label="Telas">
-          {TABS.map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-current={tab === name ? "page" : undefined}
-              onClick={() => setTab(name)}
-            >
-              {name}
+      <div className="topbar">
+        <h1>FROST ROTOM</h1>
+        {view.screen === "module" && (
+          <>
+            <span className="dim">{MODULES.find((m) => m.id === view.id)?.name}</span>
+            <button type="button" className="button" data-sound="back" onClick={toHub}>
+              ‹ voltar ao menu
             </button>
-          ))}
-        </nav>
-      </header>
-      <main>
-        {tab === "QUARTO" && <RoomScreen form={form} update={update} />}
-        {tab === "RESULTADO" && (
-          <ResultScreen result={result} missing={"missing" in built ? built.missing : []} />
+          </>
         )}
-        {tab === "SUGESTÕES" && (
-          <SuggestionsScreen
-            room={"room" in built ? built.room : null}
-            form={form}
-            update={update}
-          />
-        )}
-        {tab === "DADOS" && <DataScreen />}
-      </main>
-      <WeatherReadout weather={weather} />
-      <footer>
-        <span>ÁREA {area}</span>
-        <span>
-          {result?.kind === "estimate"
-            ? `FAIXA ${btu(result.range.min)}–${btu(result.range.max)} BTU/h`
-            : "FAIXA —"}
-        </span>
-        <span>
-          {result?.kind === "estimate" ? `APARELHO ${btu(result.recommended)}` : "APARELHO —"}
-        </span>
-      </footer>
+        <MuteButton muted={muted} onToggle={toggleMuted} />
+      </div>
+      {view.screen === "name" && (
+        <NameScreen
+          initial={name ?? ""}
+          onSave={(typed) => {
+            const saved = saveName(localStorage, typed);
+            if (!saved) return;
+            setName(saved);
+            toHub();
+          }}
+          onCancel={name ? toHub : undefined}
+        />
+      )}
+      {view.screen === "hub" && (
+        <HubScreen
+          name={name ?? ""}
+          onOpen={(id) => setView((v) => openModule(v, id))}
+          onRename={() => setView({ screen: "name" })}
+        />
+      )}
+      {view.screen === "module" && view.id === "cooling" && (
+        <CoolingModule form={form} update={(changes) => setForm((f) => ({ ...f, ...changes }))} />
+      )}
     </div>
   );
 }

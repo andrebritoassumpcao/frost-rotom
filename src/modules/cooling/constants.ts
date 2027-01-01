@@ -86,3 +86,6 @@ export const CATALOG_PRICES = {
   windowAc: [1300, 1800],
 } as const;
 export const PORTABLE_AC_FROM = 2079; // 12.000 BTU/h, exemplo de preço inicial
+
+// Ar-condicionado é investimento: só aparece com orçamento acima deste valor, em reais.
+export const AC_MIN_INVESTMENT = 1000;

@@ -8,9 +8,9 @@ async function open(url: string) {
   else globalThis.open(url, "_blank", "noopener,noreferrer");
 }
 
-type Props = { id: string; tier?: number; budget: number | null };
+type Props = { id: string; name: string; tier?: number; budget: number | null };
 
-export function OfferLinks({ id, tier, budget }: Props) {
+export function OfferLinks({ id, name, tier, budget }: Props) {
   const [shown, setShown] = useState(false);
   const [failed, setFailed] = useState(false);
   const terms = searchTerms(id, tier);
@@ -18,9 +18,15 @@ export function OfferLinks({ id, tier, budget }: Props) {
 
   return (
     <div className="offers">
-      <button type="button" aria-expanded={shown} onClick={() => setShown(!shown)}>
+      <button
+        type="button"
+        aria-expanded={shown}
+        aria-label={`ver ofertas: ${name}`}
+        onClick={() => setShown(!shown)}
+      >
         ver ofertas
       </button>
+      {shown && <p className="dim">A busca abre no seu navegador.</p>}
       {shown &&
         terms.map((term) => (
           <p key={term}>
@@ -40,7 +46,11 @@ export function OfferLinks({ id, tier, budget }: Props) {
             ))}
           </p>
         ))}
-      {failed && <p>Não foi possível abrir o navegador.</p>}
+      {failed && (
+        <p className="error" role="alert">
+          Não foi possível abrir o navegador. Tente de novo.
+        </p>
+      )}
     </div>
   );
 }

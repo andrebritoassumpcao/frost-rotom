@@ -47,3 +47,11 @@ test("o orçamento marca o que passa dele", () => {
   expect(items.find((i) => i.id === "portableAc")?.overBudget).toBe(true);
   expect(items.find((i) => i.id === "sealing")?.overBudget).toBe(false);
 });
+
+test("grátis cabe em zero; custo baixo precisa de algum orçamento", () => {
+  const over = (budget: number, id: string) =>
+    catalog(room, { ...answers, budget }).items.find((i) => i.id === id)?.overBudget;
+  expect(over(0, "habits")).toBe(false);
+  expect(over(0, "led")).toBe(true);
+  expect(over(1, "led")).toBe(false);
+});

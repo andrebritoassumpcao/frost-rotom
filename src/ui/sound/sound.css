@@ -1,0 +1,19 @@
+@layer components {
+  .snd-toggle {
+    /* Cabe "SOM DESLIGADO": o botão não muda de tamanho ao alternar. */
+    min-width: 17ch;
+    padding: 4px 12px;
+    border: 1px solid var(--fosforo-fraco);
+    color: var(--fosforo);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .snd-toggle[aria-pressed="false"] {
+    color: var(--fosforo-fraco);
+  }
+  .snd-toggle:hover {
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+}

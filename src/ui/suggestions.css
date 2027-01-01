@@ -1,0 +1,78 @@
+@layer components {
+  /* Orçamento e filtros ficam à vista à esquerda enquanto os resultados rolam. */
+  .split.sug-split {
+    grid-template-columns: 20rem 1fr;
+  }
+  .sug-results {
+    min-height: 0;
+    overflow: auto;
+    padding: 4px 8px 4px 4px;
+  }
+  .sug-results > section + section {
+    margin-top: 24px;
+  }
+  .sug-budget input {
+    font-size: 1.5rem;
+  }
+  .sug-budget p {
+    margin-top: 4px;
+  }
+  .sug-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sug-title p {
+    max-width: 50%;
+    text-align: right;
+    font-weight: 700;
+  }
+  /* Grátis é lista corrida, sem caixa; o que custa dinheiro vem em cartão. */
+  .sug-plain li {
+    padding-left: 12px;
+    border-left: 2px solid var(--fosforo-fraco);
+    margin-top: 12px;
+  }
+  .sug-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .sug-tag {
+    padding: 0 8px;
+    border: 1px solid var(--fosforo);
+    background: var(--fosforo);
+    color: var(--fundo);
+    text-shadow: none;
+  }
+  .sug-tag-beyond {
+    background: var(--fundo);
+    color: var(--fosforo);
+  }
+  .card.sug-beyond {
+    border-style: dashed;
+  }
+  /* Roda uma vez por grupo: a tela tira .sug-enter quando a animação termina. */
+  .sug-enter {
+    animation: sug-enter 240ms ease-out backwards;
+  }
+  .sug-affordable {
+    animation-delay: 90ms;
+  }
+  .sug-investment {
+    animation-delay: 180ms;
+  }
+  @keyframes sug-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sug-enter {
+      animation: none;
+    }
+  }
+}

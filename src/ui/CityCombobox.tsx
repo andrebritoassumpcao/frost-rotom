@@ -38,7 +38,7 @@ export function CityCombobox({ uf, value, onChange }: Props) {
         aria-activedescendant={options[active] ? `city-${active}` : undefined}
         autoComplete="off"
         disabled={!uf}
-        placeholder={uf ? "Digite para filtrar" : "Escolha a UF primeiro"}
+        placeholder={uf ? "Digite para filtrar" : "Escolha o estado"}
         value={typed ?? value}
         onFocus={() => {
           setOpen(true);

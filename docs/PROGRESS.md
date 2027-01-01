@@ -7,9 +7,9 @@
 - [ ] 4. Catálogo, mitos e ordenação
 - [ ] 5. Acabamento e versão final
 ## Em andamento
-Fase 4b conferida no Windows; falta PR e merge.
+Fase 4c: menu, orçamento primeiro, som e UX, conferidos no navegador; falta PR e merge. PR da 4b em aberto.
 ## Próximo passo exato
-Fase 5 (acabamento), após aprovação da 4b.
+Fase 5 (acabamento), após aprovação da 4c.
 ## Pendências e decisões
 - Teste no PC do primo (Windows 11) adiado para o app pronto (Fase 5); envio pelo GitHub.
 - Corrigir depois, separado: actions sem SHA no `modelo-claude-code`.

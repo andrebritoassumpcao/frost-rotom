@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { calculate } from "../modules/cooling/formula";
-import { buildRoom, EMPTY_FORM, type Form } from "./form";
+import { CoolingModule } from "./CoolingModule";
+import { buildRoom, EMPTY_FORM, FIELD_IDS, type Form } from "./form";
 import { ResultScreen } from "./ResultScreen";
 import { roomLines, wallFor } from "./roomGeometry";
 
@@ -19,7 +20,9 @@ const typed: Form = {
 test("o exemplo digitado mostra faixa, aparelho e parcelas", () => {
   const built = buildRoom(typed);
   if (!("room" in built)) throw new Error("faltou campo");
-  const html = renderToStaticMarkup(<ResultScreen result={calculate(built.room)} missing={[]} />);
+  const result = calculate(built.room);
+  if (result.kind !== "estimate") throw new Error("fora do escopo");
+  const html = renderToStaticMarkup(<ResultScreen result={result} onNext={() => {}} />);
   expect(html).toContain("≈ 11.200 BTU/h");
   expect(html).toContain("10.100–12.300");
   expect(html).toContain("12.000 BTU/h inverter");
@@ -30,6 +33,29 @@ test("formulário vazio ou inválido diz o que falta", () => {
   expect(buildRoom(EMPTY_FORM)).toHaveProperty("missing");
   expect(buildRoom({ ...typed, width: "abc" })).toEqual({ missing: ["largura do quarto"] });
   expect(buildRoom({ ...typed, people: "1,5" })).toEqual({ missing: ["número de pessoas"] });
+});
+
+test("todo item que falta leva a um campo que existe na aba QUARTO", () => {
+  const bad = { ceiling: "", glassWidth: "x", glassHeight: "x", people: "x", extraWatts: "x" };
+  for (const form of [
+    { ...EMPTY_FORM, ...bad },
+    { ...EMPTY_FORM, ...bad, uf: "RJ" as const },
+  ]) {
+    const built = buildRoom(form);
+    if (!("missing" in built)) throw new Error("deveria faltar");
+    const html = renderToStaticMarkup(<CoolingModule form={form} update={() => {}} />);
+    expect(built.missing).toHaveLength(9);
+    for (const item of built.missing) expect(html).toContain(`id="${FIELD_IDS[item]}"`);
+  }
+});
+
+test("zero e pessoa quebrada explicam o erro no próprio campo", () => {
+  const html = renderToStaticMarkup(
+    <CoolingModule form={{ ...typed, width: "0", people: "1,5" }} update={() => {}} />,
+  );
+  expect(html).toContain("Precisa ser maior que zero.");
+  expect(html).toContain("Digite um número inteiro, como 2.");
+  expect(html).toContain("Falta: largura do quarto e mais 1");
 });
 
 test("a janela vai para a parede certa", () => {
